@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [[ $(uname -s) == Linux ]]; then
+  export XDG_DATA_HOME="$PWD/.tools/data"
+  export XDG_CACHE_HOME="$PWD/.tools/cache"
+fi
+
+mkdir -p reports
+log=reports/import.log
+.tools/godot --headless --path game --import 2>&1 | tee "$log"
+
+# Godot can exit successfully after reporting a script or import error.
+if grep -E 'ERROR:|Parse Error|FATAL:' "$log"; then
+  exit 1
+fi
