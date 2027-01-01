@@ -1,10 +1,10 @@
 extends SceneTree
-## 100 automated races on the long tracks, with all cars and changing seeds. Every
+## 100 automated races across the long tracks, all cars and changing seeds. Every
 ## race has to end in the planned time with a coherent order and nobody left behind for good.
 ## It takes about 20 minutes, so `task check` does not run it.
 
 const DT := 1.0 / 60.0
-const TRACKS: Array[StringName] = [&"pacific_highway"]
+const TRACKS: Array[StringName] = [&"pacific_highway", &"alpine_pass", &"red_canyon"]
 const SHORTEST_S := 300.0
 const LONGEST_S := 480.0
 # A car that has not moved this far in this time is stuck.
@@ -29,7 +29,7 @@ func _initialize() -> void:
 		road.build_frames()
 		roads.append(road)
 	for index in range(from, from + count):
-		_race(roads[index % roads.size()], cars, index % cars.size(), 1000 + index)
+		_race(roads[index % 3], cars, (index / 3) % 3, 1000 + index)
 	print("SOAK %d races, %d failures" % [count, failures])
 	quit(1 if failures else 0)
 
