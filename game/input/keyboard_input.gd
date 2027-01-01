@@ -8,6 +8,7 @@ static func bind_keys() -> void:
 		"brake": [KEY_S, KEY_DOWN],
 		"nitro": [KEY_SHIFT],
 		"restart": [KEY_R],
+		"handbrake": [KEY_SPACE],
 		"left": [KEY_A, KEY_LEFT],
 		"right": [KEY_D, KEY_RIGHT],
 	}
@@ -23,6 +24,7 @@ static func bind_keys() -> void:
 
 static func read() -> DrivingCommand:
 	var command := DrivingCommand.new()
+	command.handbrake = Input.is_action_pressed("handbrake")
 	command.nitro = Input.is_action_pressed("nitro")
 	command.steer = Input.get_axis("left", "right")
 	command.throttle = Input.get_action_strength("throttle")

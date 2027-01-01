@@ -26,10 +26,10 @@ func _present() -> void:
 	var distance := _controller.distance_m
 	var road_pose := track.pose(distance, _controller.offset_m)
 	_car.transform = road_pose
-	_car.rotate_object_local(Vector3.UP, -_controller.steer * 0.22)
+	_car.rotate_object_local(Vector3.UP, -_controller.yaw)
 	var camera_position := road_pose * Vector3(0, 4.8, 9.5)
 	_camera.look_at_from_position(camera_position, road_pose * Vector3(0, 0.9, -9.0))
-	var status := "WASD / arrows   Shift: nitro   R: restart"
+	var status := "WASD / arrows   Shift: nitro   Space: handbrake   R: restart"
 	if _controller.reset_s > 0.0:
 		status = "Recovering…"
 	elif distance >= track.length_m:

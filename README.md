@@ -18,7 +18,7 @@ scripts/bootstrap task
 .tools/task check
 ```
 
-Run `.tools/task run` to drive the short course. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro and press R to restart.
+Run `.tools/task run` to drive the short course. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro, use Space for the handbrake, and press R to restart.
 
 If you use direnv, run `direnv allow` to put the local tools on your path. See [code style and checks](docs/CODE_STYLE.md).
 

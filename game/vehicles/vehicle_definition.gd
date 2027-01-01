@@ -1,9 +1,11 @@
 class_name VehicleDefinition
 extends Resource
 
-@export var acceleration_mps2 := 12.0
-@export var braking_mps2 := 24.0
-@export var coast_mps2 := 3.0
-@export var top_speed_mps := 48.0
-@export var grip := 4.5
-@export var steer_response := 5.0
+@export var mass_kg := 1440.0
+@export var power_w := 306000.0
+@export var launch_n := 13750.0
+@export var brake_n := 16400.0
+@export var grip := 1.24
+@export var response_s := 0.19
+@export var steer_limit := 0.23
+@export var tail_slide := 1.0
