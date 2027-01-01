@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 case, *command = sys.argv[1:]
-# The game plays itself from the menu to the exit.
-playthrough = case in ("slice", "slice30")
+# The game plays itself from the menu to the exit, in the project or from a package.
+playthrough = case in ("slice", "slice30", "artifact")
 if playthrough:
     command += ["--headless", "--fixed-fps", "30" if case == "slice30" else "60", "--", "--slice"]
 out = Path("reports")

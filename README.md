@@ -27,4 +27,6 @@ The game keeps your settings and the ten best times of each track on your device
 
 If you use direnv, run `direnv allow` to put the local tools on your path. See [code style and checks](docs/CODE_STYLE.md).
 
-See [Licensing](LICENSE.md) for the code and media terms and [Sound credits](docs/SOUND_CREDITS.md) for the authors of the sounds.
+Run `task package` to make a package for your system in `build/`. Unpack it and start `PacificRush` on Linux or `PacificRush.app` on macOS. The macOS app is not notarized, so macOS asks before the first start.
+
+See [Licensing](LICENSE.md) for the code and media terms, [Third-party notices](THIRD_PARTY_NOTICES.md) and [Sound credits](docs/SOUND_CREDITS.md) for the authors of the sounds.

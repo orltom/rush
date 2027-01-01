@@ -84,3 +84,45 @@ tasks:
       COUNT: '{{default "100" .COUNT}}'
     cmds:
       - .tools/godot --headless --path game --script res://tests/soak/race_soak.gd -- --from={{.FROM}} --count={{.COUNT}}
+
+  templates:
+    internal: true
+    run: once
+    vars:
+      TEMPLATE: '{{if eq OS "linux"}}.tools/editor_data/export_templates/4.5.1.stable/linux_release.x86_64{{else}}{{.HOME}}/Library/Application Support/Godot/export_templates/4.5.1.stable/macos.zip{{end}}'
+    status:
+      - test -s "{{.TEMPLATE}}"
+    cmds:
+      - scripts/bootstrap milestone
+
+  build:
+    desc: Make a package for this system in build/ (the first time it loads 1 GB of export templates)
+    cmds:
+      - task: tools
+      - task: templates
+      - scripts/check-import
+      - scripts/build
+
+  release:
+    desc: Run all checks, make a package and let the unpacked package play itself
+    cmds:
+      - task: check
+      - task: package
+
+  package:
+    desc: Make a package and let the unpacked package play itself
+    cmds:
+      - task: tools
+      - task: templates
+      - scripts/check-import
+      - TASK="{{.TASK_EXE}}" scripts/build
+
+  e2e:
+    desc: Let an unpacked build play itself (EXE=path to the executable)
+    deps: [tools]
+    requires:
+      vars: [EXE]
+    env:
+      GAME_BINARY: '{{.EXE}}'
+    cmds:
+      - HOME="{{.CHECK_HOME}}" scripts/verify artifact "$GAME_BINARY"

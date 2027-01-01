@@ -61,8 +61,7 @@ seeded races and is not part of CI.
 [SliceReplay](../game/ui/slice_replay.gd) plays the real game from launch to exit. It sends
 key events and reads the game state, so it follows the same rules as a player. The cases
 `slice` and `slice30` run it with `task check`. The
-[release package checks](https://github.com/orltom/rush/issues/14) will run it from the
-unpacked build.
+case `artifact` runs it from an unpacked package, see `task package`.
 
 Add a regression test when a bug or a risk shows up. Headless tests prove the game
 flow. Check picture, sound and performance on a device and record them separately.

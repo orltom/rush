@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# Only packs. With TASK set, as in `task package`, the unpacked package has to play itself.
+mkdir -p build
+stage=$(mktemp -d "$PWD/build/stage.XXXXXX")
+mkdir "$stage/Pacific Rush" "$stage/clean"
+package="$stage/Pacific Rush"
+cp -R licenses "$package/"
+cp LICENSE.md THIRD_PARTY_NOTICES.md "$package/"
+mkdir -p "$package/docs" "$package/tools/audio"
+cp docs/ASSET_REGISTER.md docs/SOUND_CREDITS.md "$package/docs/"
+cp tools/audio/sources.json tools/audio/instruments.json "$package/tools/audio/"
+git rev-parse HEAD > "$package/commit.txt"
+case "$(uname -sm)" in
+  'Linux x86_64')
+    preset=Linux
+    target=PacificRush
+    archive=PacificRush-linux-x86_64.tar.gz
+    export HOME="$PWD/.tools"
+    ;;
+  'Darwin arm64')
+    preset=macOS
+    target=PacificRush.app
+    archive=PacificRush-macos-universal.zip
+    ;;
+  *) exit 2 ;;
+esac
+scripts/verify export .tools/godot --headless --path game --export-release "$preset" "$package/$target"
+if [[ $preset == Linux ]]; then
+  tar -C "$stage" -czf "$stage/$archive" "Pacific Rush"
+  tar -C "$stage/clean" -xzf "$stage/$archive"
+  test -s "$stage/clean/Pacific Rush/PacificRush.pck"
+  exe="$stage/clean/Pacific Rush/$target"
+else
+  ditto -ck --keepParent "$package" "$stage/$archive"
+  ditto -xk "$stage/$archive" "$stage/clean"
+  app="$stage/clean/Pacific Rush/$target"
+  codesign --verify --deep --strict "$app"
+  exe="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+fi
+test -x "$exe"
+for manifest in sources.json instruments.json; do
+  source_manifest="tools/audio/$manifest"
+  extracted_manifest="$stage/clean/Pacific Rush/$source_manifest"
+  if [[ ! -f "$extracted_manifest" || ! -r "$extracted_manifest" || ! -s "$extracted_manifest" ]] ||
+    ! cmp -s "$source_manifest" "$extracted_manifest"; then
+    printf 'Audio manifest missing, unreadable, empty or changed in the archive: %s\n' "$source_manifest" >&2
+    exit 1
+  fi
+done
+if grep -q 'Storing File: res://tests/' reports/export.log; then
+  echo "The package contains test files" >&2
+  exit 1
+fi
+for notice in LICENSE.md THIRD_PARTY_NOTICES.md docs/ASSET_REGISTER.md docs/SOUND_CREDITS.md licenses; do
+  diff -r "$notice" "$stage/clean/Pacific Rush/$notice"
+done
+if [[ -n ${TASK:-} ]]; then
+  "$TASK" e2e "EXE=$exe"
+fi
+mv "$stage/$archive" build/
+rm -rf "$stage"
+cd build
+shasum -a 256 "$archive" | tee "$archive.sha256"

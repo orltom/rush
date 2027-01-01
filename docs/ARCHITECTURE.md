@@ -31,5 +31,7 @@ vehicle logic. See the [ADRs](adr/) for the decisions behind these interfaces.
 ## Build and release
 
 CI calls the same tasks as a developer. Pull requests run `task check`.
-Native packaging, tests of the unpacked game and publication are covered by
-the [release package issue](https://github.com/orltom/rush/issues/14).
+`task package` makes the package for the current system and lets the unpacked
+game play itself. Start the workflow by hand to do this for Linux or macOS. In a public
+repository, a version tag such as `v0.1.0` builds both packages and publishes them with
+their checksums.
