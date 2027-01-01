@@ -3,8 +3,12 @@ extends Node3D
 const COURSE := preload("res://tracks/short_coast.tres")
 const ASPHALT := Color("#333a42")
 const MARKING := Color("#f0e6cf")
+const COAST := preload("res://tracks/pacific_coast/seaside.tscn")
+const MINERAL := preload("res://tracks/pacific_coast/materials/mineral.gdshader")
+const ASPHALT_FINISH := 1.0
 
 var track: TrackQuery
+var look: Node3D
 
 
 func _ready() -> void:
@@ -18,12 +22,22 @@ func _ready() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for start in range(0, COURSE.length_m, TrackQuery.STEP_M):
 		var width := track.half_width_m
-		_strip(surface, start, start + TrackQuery.STEP_M, -width, width, 0.0)
+		_asphalt(surface, start, width)
 	surface.generate_normals()
-	var road := _mesh(surface.commit(), ASPHALT)
+	var paving := ShaderMaterial.new()
+	paving.shader = MINERAL
+	paving.set_shader_parameter("pavement", true)
+	paving.set_shader_parameter("half_width", track.half_width_m)
+	paving.set_shader_parameter("tunnel", Vector2(COURSE.tunnel))
+	var road := MeshInstance3D.new()
+	road.mesh = surface.commit()
+	road.material_override = paving
+	add_child(road)
 	road.create_trimesh_collision()
 	_add_markings()
-	_add_coast()
+	look = COAST.instantiate()
+	add_child(look)
+	look.build(track, paving)
 
 
 func _add_markings() -> void:
@@ -59,23 +73,28 @@ func _strip(
 		surface.add_vertex(point)
 
 
-func _add_coast() -> void:
-	var sea := PlaneMesh.new()
-	sea.size = Vector2(1800, 1800)
-	_mesh(sea, Color("#326d82")).position = Vector3(0, -5, -320)
-
-	var land := SurfaceTool.new()
-	land.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for start in range(0, COURSE.length_m, TrackQuery.STEP_M):
-		_strip(land, start, start + TrackQuery.STEP_M, -180.0, -track.half_width_m, -2.0)
-	land.generate_normals()
-	_mesh(land.commit(), Color("#58644f"))
+func _asphalt(surface: SurfaceTool, station: int, width: float) -> void:
+	var points := [
+		Vector2(station, -width),
+		Vector2(station + TrackQuery.STEP_M, -width),
+		Vector2(station, width),
+		Vector2(station + TrackQuery.STEP_M, width),
+	]
+	for index in [0, 1, 2, 2, 1, 3]:
+		var at: Vector2 = points[index]
+		surface.set_color(ASPHALT)
+		surface.set_uv(Vector2(at.y, ASPHALT_FINISH))
+		surface.set_uv2(Vector2(at.x, 0.0))
+		surface.add_vertex(track.pose(at.x, at.y).origin)
 
 
 func _mesh(geometry: Mesh, color: Color) -> MeshInstance3D:
 	var instance := MeshInstance3D.new()
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
+	material.emission_enabled = true
+	material.emission = color
+	material.emission_energy_multiplier = 0.13
 	instance.mesh = geometry
 	instance.material_override = material
 	add_child(instance)

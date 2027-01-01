@@ -2,9 +2,11 @@
 
 ## From Blender to Godot
 
-Blender is used to author cars, buildings and scenery. Godot imports the
-exported GLB files and textures and runs the game, including input,
-simulation, rendering, audio and menus.
+Blender is used to author cars, buildings and scenery. The scripts in
+[tools/blender](../tools/blender/) generate models and textures. Godot
+imports the exported GLB files and images. Godot runs the game, including
+input, simulation, rendering, audio and menus. Players only need the
+packaged game.
 
 ## Game components
 

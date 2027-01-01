@@ -1,0 +1,9 @@
+# Asset register
+
+Third-party material used in the game. See the [project license](../LICENSE.md) for original work.
+
+| Asset or use | Source | Terms and changes |
+| --- | --- | --- |
+| Asphalt texture | Rob Tuytel, Poly Haven 2020, [Khronos license metadata](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/TrafficCone/metadata.json), [Original](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/TrafficCone/glTF/asphalt_02_diff_1k.jpg) | [CC0 1.0](../licenses/CC0-1.0.txt). The shader uses only the green channel as a mask. SHA-256 `1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed`. |
+
+The coastal kit, gull and sloop are original models for Pacific Rush. Their Blender sources and export manifests are in [tools/blender](../tools/blender/).

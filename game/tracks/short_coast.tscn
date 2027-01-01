@@ -12,7 +12,3 @@ projection = 1
 size = 720.0
 far = 2000.0
 current = true
-
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-62, -25, 0)
-light_energy = 1.25

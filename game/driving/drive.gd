@@ -68,6 +68,7 @@ func _present(delta: float) -> void:
 		var model := _road_models[car]
 		model.visible = car.distance_m < race.road.length_m
 		_pose_car(model, car, race.road.pose(car.distance_m, car.offset_m), delta)
+	$ShortCoast.look.update_view(race.time_s)
 	_chase.advance(delta, player, race.phase == RaceDirector.Phase.FINISHED)
 	_chase.apply(_camera, road_pose, _base_fov)
 	if race.phase == RaceDirector.Phase.COUNTDOWN:

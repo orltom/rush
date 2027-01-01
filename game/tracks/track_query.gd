@@ -6,6 +6,7 @@ const STEP_M := TrackDefinition.STEP_M
 var definition: TrackDefinition
 var length_m: float
 var half_width_m: float
+var tunnels: Array[Vector2i] = []
 var lanes: Array[float] = []
 var _frames: Array[Transform3D] = []
 
@@ -16,6 +17,8 @@ func _init(track: TrackDefinition) -> void:
 	half_width_m = track.lane_count * track.lane_width_m * 0.5
 	for index in range(track.lane_count):
 		lanes.append((index + 0.5) * track.lane_width_m - half_width_m)
+	if track.tunnel != Vector2i.ZERO:
+		tunnels.append(track.tunnel)
 	_build_frames()
 
 

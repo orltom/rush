@@ -1,0 +1,151 @@
+{
+  "blender": "4.5.9 LTS",
+  "seed": 123,
+  "objects": {
+    "Boulder": {
+      "triangles": 1800,
+      "vertices": 902,
+      "min_m": [
+        -1.823,
+        -1.86,
+        -0.401
+      ],
+      "max_m": [
+        2.727,
+        1.82,
+        3.002
+      ],
+      "materials": [
+        "RockBoulder"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "geometry_sha256": "98f797f777c7e4cd33121b36b4fd91a9a165bd530902a52cc836436d20f4446d"
+    },
+    "Crag": {
+      "triangles": 3200,
+      "vertices": 1602,
+      "min_m": [
+        -2.132,
+        -2.152,
+        -0.15
+      ],
+      "max_m": [
+        2.754,
+        2.554,
+        8.384
+      ],
+      "materials": [
+        "RockCrag"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "geometry_sha256": "d23789036e799a6f7153a66d6243dfadbe8cbfe70b537033b0b8af47e39d1ede"
+    },
+    "Bluff": {
+      "triangles": 3200,
+      "vertices": 1602,
+      "min_m": [
+        -3.837,
+        -2.684,
+        -0.137
+      ],
+      "max_m": [
+        4.778,
+        3.177,
+        6.119
+      ],
+      "materials": [
+        "RockBluff"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "geometry_sha256": "5a48b8ab7b347971fbd9beb3204eb7bf9199bc951d510208c67a38ccbca3ebd7"
+    },
+    "GrassPatch": {
+      "triangles": 378,
+      "vertices": 630,
+      "min_m": [
+        -1.072,
+        -0.836,
+        -0.08
+      ],
+      "max_m": [
+        1.033,
+        0.694,
+        0.654
+      ],
+      "materials": [
+        "CoastFoliage"
+      ],
+      "uv_layers": [],
+      "geometry_sha256": "53c204886805d9a667336eadd2867bbfa34669809d5974753e368190368fdd87"
+    },
+    "Rosette": {
+      "triangles": 378,
+      "vertices": 336,
+      "min_m": [
+        -0.658,
+        -0.547,
+        -0.05
+      ],
+      "max_m": [
+        0.554,
+        0.661,
+        0.417
+      ],
+      "materials": [
+        "CoastFoliage"
+      ],
+      "uv_layers": [],
+      "geometry_sha256": "c60b10a366f138a8c05acbbeda53e022e250dde04acb3622caf74c0200f5a92e"
+    },
+    "Scrub": {
+      "triangles": 645,
+      "vertices": 1146,
+      "min_m": [
+        -1.182,
+        -0.904,
+        -0.111
+      ],
+      "max_m": [
+        1.191,
+        0.818,
+        0.804
+      ],
+      "materials": [
+        "CoastFoliage"
+      ],
+      "uv_layers": [],
+      "geometry_sha256": "c71b39f0782586c78234f47690070d56902ce9e1f31404e33a4e369936b7816b"
+    },
+    "Cypress": {
+      "triangles": 1339,
+      "vertices": 2168,
+      "min_m": [
+        -2.087,
+        -2.966,
+        -0.49
+      ],
+      "max_m": [
+        4.956,
+        2.775,
+        7.122
+      ],
+      "materials": [
+        "CoastFoliage"
+      ],
+      "uv_layers": [],
+      "geometry_sha256": "81c259f10fe63c7ed8ce4e24be86da7864552bdcb1795ed1747eb7b5543c5718"
+    }
+  },
+  "textures_px": {
+    "Boulder": 512,
+    "Crag": 1024,
+    "Bluff": 1024,
+    "road_detail": 512
+  }
+}
