@@ -57,17 +57,21 @@ Bug reports, ideas, examples, documentation and code are welcome. Use [GitHub Is
 
 ## Run from source
 
-On Linux x86-64 or Apple Silicon macOS, install Python 3 with venv support and run these commands from the repository root. The tasks fetch the pinned tools.
+Requirements on Linux x86-64 or Apple Silicon macOS:
+
+- Python 3 with `venv` support
+- [Go Task](https://taskfile.dev/docs/installation) (the `task` command)
+- [direnv](https://direnv.net/docs/installation.html) with its shell hook enabled
+
+From the repository root:
 
 ```sh
-scripts/bootstrap task
-.tools/task setup
-.tools/task run
+direnv allow
+task setup
+task run
 ```
 
-Use `.tools/task check` to run the project checks.
-
-If you use direnv, run `direnv allow` to put the local tools on your path. See [code style and checks](docs/CODE_STYLE.md).
+The tasks fetch the pinned development tools. Run `task check` for the project checks. See [code style and checks](docs/CODE_STYLE.md).
 
 Run `task package` to make a package for your system in `build/`. Unpack it and start `PacificRush` on Linux or `PacificRush.app` on macOS. The macOS app is not notarized, so macOS asks before the first start.
 
