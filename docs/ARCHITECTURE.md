@@ -32,6 +32,6 @@ vehicle logic. See the [ADRs](adr/) for the decisions behind these interfaces.
 
 CI calls the same tasks as a developer. Pull requests run `task check`.
 `task package` makes the package for the current system and lets the unpacked
-game play itself. Start the workflow by hand to do this for Linux or macOS. In a public
-repository, a version tag such as `v0.1.0` builds both packages and publishes them with
-their checksums.
+game play itself. In a public repository, a version tag such as `v0.1.0` runs all
+checks, builds and tests the Linux and macOS packages and then publishes them with their
+checksums. If one of them fails, nothing is published.
