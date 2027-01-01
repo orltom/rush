@@ -4,7 +4,9 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE.md)
 [![Media and docs license: CC BY 4.0](https://img.shields.io/badge/media%20%26%20docs-CC%20BY%204.0-lightgrey)](LICENSE.md)
 
-Pacific Rush is a personal hobby project and a 3D arcade racer built with Godot. Pick one of three sports cars and race five rivals through Pacific Highway, Alpine Pass or Red Canyon.
+Pacific Rush is a Godot arcade racer from a three-day hobby experiment. Could I build a playable game with two cloud AI coding agents in parallel, coordinating their work from my phone and stepping in only when needed?
+
+Pick one of three sports cars and race five rivals through Pacific Highway, Alpine Pass or Red Canyon.
 
 ![Pacific Rush gameplay on Pacific Highway](docs/media/pacific-highway.jpg)
 
@@ -14,7 +16,7 @@ Pacific Rush is a personal hobby project and a 3D arcade racer built with Godot.
 
 ## The experiment
 
-How far could I get in three days of vibe coding with no game development experience? I wanted to see if I could run different AI models in parallel with Claude Code on the web and Codex Cloud, manage the work remotely through the mobile apps, and step in only when needed.
+I had no game development experience. I used Claude Code on the web and Codex Cloud with different AI models, and managed the work through their mobile apps.
 
 Before coding, I prepared [ADRs](docs/adr/) (short records of technical decisions), [design principles](docs/principles/) (rules for how the game should play, look and be built), an [architecture overview](docs/ARCHITECTURE.md), and [work packages](../../issues) with clear goals and checks. Would that preparation help the agents make good decisions on their own, or get in their way?
 
@@ -49,15 +51,11 @@ The game runs offline and keeps settings and the ten best times for each track o
 
 See the [requirements](docs/REQUIREMENTS.md), [development plan](docs/DEVELOPMENT_PLAN.md) and [storybook](docs/STORYBOOK.md).
 
-## Contributing
-
-Bug reports, ideas, examples, documentation and code are welcome. Use [GitHub Issues](../../issues) and see the [project guidelines](AGENTS.md) before opening a pull request.
-
 ## Run from source
 
-Requirements on Linux x86-64 or Apple Silicon macOS:
+### Requirements
 
-- Python 3 with `venv` support
+- [Python 3](https://www.python.org/downloads/) with `venv` support
 - [Go Task](https://taskfile.dev/docs/installation) (the `task` command)
 - [direnv](https://direnv.net/docs/installation.html) with its shell hook enabled
 
@@ -69,8 +67,12 @@ task setup
 task run
 ```
 
-The tasks fetch the pinned development tools. Run `task check` for the project checks. See [code style and checks](docs/CODE_STYLE.md).
+The tasks fetch the pinned development tools.
 
-Run `task package` to make a package for your system in `build/`. Unpack it and start `PacificRush` on Linux or `PacificRush.app` on macOS. The macOS app is not notarized, so macOS asks before the first start.
+## Contributing
 
-See [Licensing](LICENSE.md) for the code and media terms, [Third-party notices](THIRD_PARTY_NOTICES.md) and [Sound credits](docs/SOUND_CREDITS.md) for the authors of the sounds.
+Bug reports, ideas, examples, documentation and code are welcome. Use [GitHub Issues](../../issues) and see the [project guidelines](AGENTS.md) before opening a pull request.
+
+## License
+
+See [Licensing](LICENSE.md) for the code and media terms, [Third-party notices](THIRD_PARTY_NOTICES.md) for bundled components, and [Sound credits](docs/SOUND_CREDITS.md) for audio attribution.
