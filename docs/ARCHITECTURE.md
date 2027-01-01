@@ -10,20 +10,21 @@ packaged game.
 
 ## Game components
 
-This table describes the target architecture. The short course currently has
-three cars to choose from, five rivals, civilian traffic, sound and keyboard controls.
+Pacific Highway, three cars, five rivals, civilian traffic, menus and best times
+are in place. Alpine Pass and Red Canyon will use the same components.
 
 | Component | Interface |
 | --- | --- |
 | Track and car catalogs | Provide validated `TrackDefinition` and `VehicleDefinition` resources with stable IDs. The selection screen passes the chosen resources to the race. |
 | Input and AI | Produce a `DrivingCommand` for steering, throttle, brake and other controls. The vehicle controller consumes the same command from each source. |
-| Track | `TrackQuery` gives physics, AI and scenery the same road geometry and lane layout. |
-| Simulation | `VehicleController` advances the car. The race director owns the grid, race clock, ranking and result. |
-| Presentation | `CarView` shows one car from its definition and follows its controller. The camera, models, audio and HUD read simulation state and show it to the player. |
-| Local profile | Stores settings and best times on the device. The game uses safe defaults if it cannot read the save. |
+| Track | `TrackQuery` gives physics, AI and scenery the same road geometry and lane layout. A long track is a list of `TrackSection` resources. |
+| Landscape | Each track names a `CourseView` scene. Land, plants and towns follow from the sections of the track. |
+| Simulation | `VehicleController` advances the car. `RaceDirector` owns the grid, race clock, ranking and result. |
+| Presentation | The camera, models, audio and HUD read simulation state and show it to the player. |
+| Local profile | `LocalProfile` keeps settings and best times in one versioned file under `user://`. It writes a temporary file and then replaces the old one. A file it cannot read is set aside, and the game starts with defaults. |
 
 Add a car through a `VehicleDefinition` and an entry in `VehicleCatalog`, and a
-track in the same way once the track catalog exists. Add an input source
+track through a `TrackDefinition` and an entry in `TrackCatalog`. Add an input source
 by supplying a driving command. Each extension uses the existing race and
 vehicle logic. See the [ADRs](adr/) for the decisions behind these interfaces.
 
