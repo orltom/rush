@@ -13,6 +13,9 @@ const DRIFT_SCRUB := 2.0
 const IMPACT_MPS := 10.2
 const RESET_S := 1.0
 const HALF_WIDTH_M := 1.05
+const LENGTH_M := 4.4
+const WRECK_MPS := 25.0
+const BOUNCE := 0.3
 
 var profile: VehicleDefinition
 var track: TrackQuery
@@ -68,6 +71,49 @@ func step(command: DrivingCommand, delta: float) -> void:
 	distance_m = minf(track.length_m, distance_m + speed_mps * delta)
 	if distance_m == track.length_m:
 		_stop()
+
+
+## Resolve an overlap without advancing either car along the road.
+func contact(other: VehicleController) -> void:
+	if reset_s > 0.0 and other.reset_s > 0.0:
+		return
+	var x := other.offset_m - offset_m
+	var z := other.distance_m - distance_m
+	var width := HALF_WIDTH_M * 2.0
+	if absf(x) >= width or absf(z) >= LENGTH_M:
+		return
+	var side := width - absf(x) <= LENGTH_M - absf(z)
+	var direction := 1.0 if (x if side else z) >= 0.0 else -1.0
+	var relative := lateral_mps - other.lateral_mps if side else speed_mps - other.speed_mps
+	var closing := maxf(0.0, relative * direction)
+	var share := other.profile.mass_kg / (profile.mass_kg + other.profile.mass_kg)
+	if side:
+		var depth := direction * (width - absf(x))
+		offset_m -= depth * share
+		other.offset_m += depth * (1.0 - share)
+	elif z >= 0.0:
+		distance_m = maxf(0.0, other.distance_m - LENGTH_M)
+	else:
+		other.distance_m = maxf(0.0, distance_m - LENGTH_M)
+	if closing >= WRECK_MPS and reset_s == 0.0 and other.reset_s == 0.0:
+		reset_s = RESET_S
+		other.reset_s = RESET_S
+		_stop()
+		other._stop()
+		return
+	var impact := closing * (1.0 + BOUNCE) * direction
+	if side:
+		lateral_mps -= impact * share
+		other.lateral_mps += impact * (1.0 - share)
+		speed_mps = maxf(0.0, speed_mps - closing * 0.25 * share)
+		other.speed_mps = maxf(0.0, other.speed_mps - closing * 0.25 * (1.0 - share))
+	else:
+		speed_mps = maxf(0.0, speed_mps - impact * share)
+		other.speed_mps = maxf(0.0, other.speed_mps + impact * (1.0 - share))
+	if reset_s > 0.0:
+		_stop()
+	if other.reset_s > 0.0:
+		other._stop()
 
 
 func _update_steering(input_steer: float, delta: float) -> void:

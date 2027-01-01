@@ -18,7 +18,7 @@ scripts/bootstrap task
 .tools/task check
 ```
 
-Run `.tools/task run` and press Enter to start a short race. After finishing, press Enter to race again. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro, use Space for the handbrake, and press R to restart.
+Run `.tools/task run` and press Enter to start a short race against five rivals. Watch for slower civilian traffic. After finishing, press Enter to race again. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro, use Space for the handbrake, and press R to restart.
 
 If you use direnv, run `direnv allow` to put the local tools on your path. See [code style and checks](docs/CODE_STYLE.md).
 

@@ -5,7 +5,8 @@ extends RefCounted
 enum Phase { COUNTDOWN, RACING, FINISHED }
 
 const COUNTDOWN_S := 3.0
-const FRONT_GRID_M := 10.0
+const RIVAL_COUNT := 5
+const GRID_SPACING_M := 8.0
 const REAR_GRID_M := 4.0
 
 var road: TrackQuery
@@ -14,23 +15,27 @@ var countdown_s := COUNTDOWN_S
 var time_s := 0.0
 var result_rank := 0
 var player: RaceEntrant
-var rival: RaceEntrant
+var traffic: TrafficFlow
 var entrants: Array[RaceEntrant] = []
 
-var _rival_command := DrivingCommand.new()
 
-
-func _init(course: TrackQuery, profile: VehicleDefinition) -> void:
+func _init(course: TrackQuery, profile: VehicleDefinition, seed_value: int = 123) -> void:
 	road = course
-	rival = RaceEntrant.new(VehicleController.new(profile, road))
-	player = RaceEntrant.new(VehicleController.new(profile, road))
-	entrants = [rival, player]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var styles := DriverStyle.styles()
 	var inner := road.lanes.size() >> 1
-	rival.vehicle.distance_m = FRONT_GRID_M
-	rival.vehicle.offset_m = road.lanes[inner - 1]
-	player.vehicle.distance_m = REAR_GRID_M
-	player.vehicle.offset_m = road.lanes[inner]
-	_rival_command.throttle = 0.72
+	for slot in range(RIVAL_COUNT + 1):
+		var entrant := RaceEntrant.new(VehicleController.new(profile, road))
+		var lane := inner - 1 + slot % 2
+		entrant.vehicle.distance_m = REAR_GRID_M + (RIVAL_COUNT - slot) * GRID_SPACING_M
+		entrant.vehicle.offset_m = road.lanes[lane]
+		if slot < RIVAL_COUNT:
+			var style := styles[rng.randi_range(0, styles.size() - 1)]
+			entrant.driver = AiDriver.new(rng.randi(), style, lane, road)
+		entrants.append(entrant)
+	player = entrants.back()
+	traffic = TrafficFlow.new(road, profile, seed_value)
 
 
 func advance(delta: float, command: DrivingCommand) -> void:
@@ -43,8 +48,7 @@ func advance(delta: float, command: DrivingCommand) -> void:
 	if phase == Phase.FINISHED:
 		return
 	time_s += delta
-	player.vehicle.step(command, delta)
-	_drive_rival(delta)
+	_drive_field(delta, command)
 	_record_finishes()
 
 
@@ -54,11 +58,33 @@ func rank(entrant: RaceEntrant) -> int:
 	return order.find(entrant) + 1
 
 
-func _drive_rival(delta: float) -> void:
-	var car := rival.vehicle
-	var lane := road.lanes[(road.lanes.size() >> 1) - 1]
-	_rival_command.steer = clampf((lane - car.offset_m) * 0.22, -1.0, 1.0)
-	car.step(_rival_command, delta)
+func _drive_field(delta: float, player_command: DrivingCommand) -> void:
+	var cars: Array[VehicleController] = []
+	var commands: Array[DrivingCommand] = []
+	for entrant in entrants:
+		if not entrant.finished():
+			cars.append(entrant.vehicle)
+	for car in traffic.cars:
+		if car.distance_m < road.length_m:
+			cars.append(car)
+	for entrant in entrants:
+		if entrant.finished():
+			continue
+		var driver := entrant.driver
+		commands.append(
+			driver.drive(delta, entrant.vehicle, road, cars) if driver else player_command
+		)
+	for car in traffic.cars:
+		if car.distance_m < road.length_m:
+			commands.append(traffic.command(car, cars))
+	for index in range(cars.size()):
+		cars[index].step(commands[index], delta)
+	for first in range(cars.size()):
+		if cars[first].distance_m >= road.length_m:
+			continue
+		for second in range(first + 1, cars.size()):
+			if cars[second].distance_m < road.length_m:
+				cars[first].contact(cars[second])
 
 
 func _record_finishes() -> void:
