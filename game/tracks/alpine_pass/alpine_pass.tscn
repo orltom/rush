@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://tracks/scenery/inland_course.gd" id="1"]
+[ext_resource type="Script" path="res://tracks/scenery/scenery_style.gd" id="2"]
+[ext_resource type="Shader" path="res://tracks/scenery/day_sky.gdshader" id="3"]
+
+[sub_resource type="Resource" id="Style"]
+script = ExtResource("2")
+rock = Color(0.36, 0.36, 0.37, 1)
+scrub = Color(0.15, 0.21, 0.075, 1)
+scrub_cover = 0.17
+haze = Color(0.5, 0.6, 0.74, 1)
+snow_line_m = 235.0
+rock_layer = 1
+rock_tile_m = 16.0
+ground_layer = 3
+rock_tint = Color(0.63, 0.67, 0.72, 1)
+ground_tint = Color(0.86, 0.95, 0.72, 1)
+cover = 0.62
+valley = true
+foliage = Color(0.62, 0.86, 0.5, 1)
+grass = 120
+bushes = 60
+stones = 18
+outcrops = 8
+tree_sheet = "fir"
+tree_rows = PackedInt32Array(0, 1, 2, 3, 4, 5)
+tree_groups = 60
+tree_scale = Vector2(0.65, 1.2)
+bush_rows = PackedInt32Array(1, 2, 3, 5, 5)
+bush_tint = Color(0.5, 0.68, 0.46, 1)
+rocks = "moss"
+rock_paint = Color(0.8, 0.84, 0.9, 1)
+tree_belt = Vector2(0.12, 0.9)
+ridge = Color(0.4, 0.46, 0.56, 1)
+ridge_haze = Color(0.58, 0.68, 0.82, 1)
+ridge_height = 1.7
+town = "alpine"
+
+[sub_resource type="ShaderMaterial" id="SkyColor"]
+shader = ExtResource("3")
+shader_parameter/zenith = Color(0.13, 0.33, 0.68, 1)
+shader_parameter/horizon = Color(0.7, 0.81, 0.92, 1)
+shader_parameter/cover = 0.5
+shader_parameter/streaks = 0.6
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyColor")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+tonemap_mode = 3
+tonemap_white = 5.0
+adjustment_enabled = true
+fog_enabled = true
+fog_sky_affect = 0.0
+ambient_light_color = Color(0.7, 0.8, 0.95, 1)
+ambient_light_energy = 0.75
+tonemap_exposure = 0.95
+adjustment_contrast = 1.08
+adjustment_saturation = 0.95
+fog_light_color = Color(0.62, 0.72, 0.85, 1)
+fog_density = 0.0011
+
+[node name="Course" type="Node3D"]
+script = ExtResource("1")
+style = SubResource("Style")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_angular_distance = 0.8
+shadow_enabled = true
+shadow_bias = 0.12
+shadow_normal_bias = 1.0
+directional_shadow_max_distance = 140.0
+rotation_degrees = Vector3(-27, -128, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.0

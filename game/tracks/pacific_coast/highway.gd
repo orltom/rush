@@ -8,6 +8,7 @@ const Skyline := preload("res://tracks/scenery/skyline.gd")
 var terrain := RoadsideTerrain.new()
 var planting := RoadsidePlanting.new()
 var settlements := Settlements.new()
+var waterfalls := Waterfalls.new()
 
 
 func build(finish_line := true) -> void:
@@ -20,6 +21,8 @@ func build(finish_line := true) -> void:
 	planting.build(road, terrain)
 	add_child(settlements)
 	settlements.build(road, terrain.style.town)
+	add_child(waterfalls)
+	waterfalls.build(road, terrain)
 	add_child(Skyline.build(road, terrain.style, terrain.material, [1]))
 	add_child(lamps)
 	lamps.from_m = _start_of(LAMPS_FROM)
@@ -37,7 +40,7 @@ func rock_paint() -> Color:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		for part: Node in [terrain, planting, settlements]:
+		for part: Node in [terrain, planting, settlements, waterfalls]:
 			discard(part)
 
 
@@ -55,6 +58,7 @@ func _show_dusk(dusk: float) -> void:
 	terrain.set_dusk(dusk)
 	settlements.set_dusk(dusk)
 	planting.set_dusk(dusk)
+	waterfalls.set_dusk(dusk)
 
 
 func update_view(seconds: float, player: Node3D, camera: Camera3D) -> void:
