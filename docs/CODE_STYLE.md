@@ -48,7 +48,9 @@ traffic, overtaking and car contact. The [body motion scenarios](../game/tests/t
 check suspension, drift and chase camera recovery. The [coastal look scenarios](../game/tests/test_coastal_look.gd)
 check that the tunnel and ridge load and dusk resets on retry. The [race audio scenarios](../game/tests/test_race_audio.gd)
 check which sounds an event plays, the volume and mute keys, and that the music
-keeps playing. These scenarios run headless with `task check`.
+keeps playing. The [car scenarios](../game/tests/test_cars.gd) check that the three
+cars drive, look and sound different, that the menu picks the right one, and that
+racers and traffic follow the light. These scenarios run headless with `task check`.
 
 ## End-to-end tests
 
