@@ -41,6 +41,9 @@ func advance(dt: float, car: VehicleController, curvature: float) -> void:
 	if car.reset_s > 0.0:
 		rest()
 		return
+	# The step time is zero until the first tick of the game. Nothing can move in it.
+	if dt <= 0.0:
+		return
 	var pace := car.speed_mps
 	var along := clampf((pace - _last_mps) / dt, -FELT_MPS2, FELT_MPS2)
 	var across := (car.lateral_mps - _last_lateral) / dt + curvature * pace * pace

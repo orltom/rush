@@ -21,6 +21,7 @@ func _run() -> void:
 	_cars_drive_differently()
 	_every_car_finishes_the_route()
 	_bodies_differ_and_fit_the_road()
+	_car_is_shown_before_the_first_tick()
 	await _player_picks_a_car()
 	await _race_shows_every_car_complete()
 	await _another_car_for_the_next_race()
@@ -140,6 +141,18 @@ func _bodies_differ_and_fit_the_road() -> void:
 		_expect(outline.size.z <= VehicleController.LENGTH_M, "%s length" % car.id)
 		node.free()
 	_expect(heights.size() == 3, "Three different silhouettes")
+
+
+func _car_is_shown_before_the_first_tick() -> void:
+	# Given a car on the grid and a step time of zero, as before the first tick of the game.
+	var view := CarView.new()
+	root.add_child(view)
+	view.wear(_cars[0])
+	# When the car is shown.
+	view.follow(0.0, _new_car(_cars[0]), TrackQuery.new(TRACK), {})
+	# Then it has a valid place. Otherwise the engine sound of a rival would hang.
+	_expect(view.transform.is_finite(), "The car has a place")
+	view.free()
 
 
 func _player_picks_a_car() -> void:
