@@ -59,3 +59,6 @@ tasks:
       - >-
         XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
         .tools/godot --headless --fixed-fps 60 --path game --script res://tests/test_short_race.gd
+      - >-
+        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
+        .tools/godot --headless --path game --script res://tests/test_race_field.gd

@@ -37,9 +37,12 @@ func _add_markings() -> void:
 		var offset := -width + lane * COURSE.lane_width_m
 		for start in range(8, COURSE.length_m - 8, 12):
 			_strip(surface, start, start + 5, offset - 0.09, offset + 0.09, 0.025)
-	for lane in track.lanes:
-		_strip(surface, 4, 4.6, lane - 1.2, lane + 1.2, 0.03)
-		_strip(surface, 10, 10.6, lane - 1.2, lane + 1.2, 0.03)
+	var inner := track.lanes.size() >> 1
+	for slot in range(RaceDirector.RIVAL_COUNT + 1):
+		var start := RaceDirector.REAR_GRID_M
+		start += (RaceDirector.RIVAL_COUNT - slot) * RaceDirector.GRID_SPACING_M
+		var lane := track.lanes[inner - 1 + slot % 2]
+		_strip(surface, start, start + 0.6, lane - 1.2, lane + 1.2, 0.03)
 	_strip(surface, track.length_m - 1, track.length_m, -width, width, 0.03)
 	surface.generate_normals()
 	_mesh(surface.commit(), MARKING)
