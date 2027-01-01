@@ -3,9 +3,9 @@ extends RefCounted
 ## UV.x names the material for the wheel shader, UV.y carries a value for it.
 
 const SEGMENTS := 64
-const RADIUS := Suspension.RADIUS
-const CENTER_X := Suspension.CENTER_X
-const AXLES := Suspension.AXLES
+const RADIUS := 0.345
+const CENTER_X := 0.875
+const AXLES := Vector2(-1.31, 1.33)
 const SPOKES := 5
 
 const RUBBER := 0.0

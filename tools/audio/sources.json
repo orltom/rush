@@ -200,6 +200,11 @@
       "path": "assets/tires_squal_loop.wav",
       "sha256": "2b341cfa20987388fcca9fd91d8be5056cb6c6c54abc2a97846c2be5e5a4f604"
     },
+    "water": {
+      "repo": "stuntrally",
+      "path": "data/sounds/fluids/water3.wav",
+      "sha256": "777e9aa0c16dd6ef8c8561244d43ad901178204f0d332beb6562c4b0771bdc40"
+    },
     "wind": {
       "repo": "bugged",
       "path": "assets/wind woosh loop.ogg",

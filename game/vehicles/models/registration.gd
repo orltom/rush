@@ -4,10 +4,11 @@ extends RefCounted
 const PLATE := preload("res://vehicles/models/registration.glb")
 
 
-static func mount(car: Node3D, slot: int, depth: float, series: String) -> void:
+static func mount(car: Node3D, slot: int, depth: float, body: StringName) -> void:
 	var source := PLATE.instantiate()
 	var plate := MeshInstance3D.new()
 	plate.name = "Registration"
+	var series: String = {&"muscle": "RIDGE", &"wedge": "TIDE"}.get(body, "PACIFIC")
 	plate.mesh = source.get_node(series).mesh
 	plate.position = Vector3(0, 0.515, depth)
 	var digit := MeshInstance3D.new()

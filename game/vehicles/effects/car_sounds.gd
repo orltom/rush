@@ -4,6 +4,7 @@ extends Node
 ## Every level follows the driving state. Nothing here changes it.
 
 const FALLBACK := preload("res://vehicles/definitions/balanced_sound.tres")
+const Skids := preload("res://vehicles/effects/skid_marks.gd")
 const BUS := &"Effects"
 
 ## The levels of the last tick from 0 to 1, by sound. For tests and tuning.
@@ -42,8 +43,8 @@ func _ready() -> void:
 		_start(loop)
 
 
-## Take over the voice of a car, or the fallback if it has none. The engine starts at idle.
-## A restart with the same car keeps its running loops.
+## Take over the voice of a car. The engine starts at idle. A restart with the same car
+## keeps its running loops.
 func fit(car: VehicleDefinition) -> void:
 	var voice := car.sound if car.sound else FALLBACK
 	if gearbox == null or gearbox.voice != voice:
@@ -130,12 +131,7 @@ func _read_style(
 func _slip(car: VehicleController, command: DrivingCommand) -> float:
 	if car.reset_s > 0.0:
 		return 0.0
-	var sliding := command.handbrake or car.drift_amount > VehicleController.DRIFT_FROM
-	var turn := smoothstep(0.24, 1.0, absf(car.steer))
-	var turning := turn * (0.42 + 0.45 * car.steering_hold + 0.13 * car.drift_amount)
-	if sliding:
-		turning = maxf(turning, 0.85 + 0.15 * turn)
-	turning *= smoothstep(3.0, 19.0, car.speed_mps)
+	var turning := Skids.slip(car, command.handbrake or car.drifting)
 	var braking := 0.4 * command.brake * smoothstep(14.0, 40.0, car.speed_mps)
 	return clampf(maxf(smoothstep(0.22, 0.95, turning), braking), 0.0, 1.0)
 

@@ -202,6 +202,7 @@ def impacts(src, folder):
     crash = {n: hit(src.load(f"crash/{n:02d}")) for n in range(1, 13)}
     roll, scratch = src.load("crash/scrap"), src.load("crash/screech")
     glass = [hit(src.load(f"glass/{n}"), 1.1, fade=0.5) for n in ("a", "b", "c")]
+    water = src.load("water")
 
     def rub(at, length, factor=1.0):
         return speed(cut(scratch, at, length * factor, 0.03, 0.12), factor)
@@ -230,6 +231,11 @@ def impacts(src, folder):
         "wreck_rail": [mix(2.1, (speed(crash[n], 0.72), 0, 1.0), (rub(at, 1.1, 0.8), 0.03, 0.75),
                            (cut(roll, start, 1.6, 0.02, 0.7), 0.30, 0.6), (glass[k], 0.08, 0.25))
                        for n, at, start, k in ((11, 0.1, 0.9, 1), (7, 1.5, 1.6, 2), (8, 2.0, 0.2, 0))],
+        # Through the rail and down: tearing steel, a drop, the blow in the surf.
+        "wreck_edge": [mix(2.9, (speed(crash[n], 0.72), 0, 1.0), (rub(at, 0.9, 0.85), 0.04, 0.8),
+                           (glass[k], 0.10, 0.2), (band(speed(crash[8], 0.55), None, 900), 1.35, 0.6),
+                           (speed(water, 0.72), 1.42, 0.6))
+                       for n, at, k in ((11, 0.1, 2), (8, 2.0, 0))],
     }
     target = {"touch": -17, "swipe": -12, "ram": -11, "graze": -16, "rail": -11}
     for kind, sounds in takes.items():

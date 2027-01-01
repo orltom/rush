@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b70vfraxjjx6f"
 path.s3tc="res://.godot/imported/estate_look.png-bb80e200afbbf6c92e7ca941f2348038.s3tc.ctex"
+path.etc2="res://.godot/imported/estate_look.png-bb80e200afbbf6c92e7ca941f2348038.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://vehicles/models/everyday/estate_look.png"
-dest_files=["res://.godot/imported/estate_look.png-bb80e200afbbf6c92e7ca941f2348038.s3tc.ctex"]
+dest_files=["res://.godot/imported/estate_look.png-bb80e200afbbf6c92e7ca941f2348038.s3tc.ctex", "res://.godot/imported/estate_look.png-bb80e200afbbf6c92e7ca941f2348038.etc2.ctex"]
 
 [params]
 

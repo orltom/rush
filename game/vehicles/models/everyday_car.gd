@@ -8,6 +8,7 @@ const LOOKS := "res://vehicles/models/everyday/%s_look.png"
 const KINDS := "res://vehicles/models/everyday/%s_kind.png"
 const SURFACE := preload("res://vehicles/materials/everyday.gdshader")
 const WHEEL_SHADER := preload("res://vehicles/materials/wheel.gdshader")
+const Preview := preload("res://vehicles/models/preview_car.gd")
 const Wheel := preload("res://vehicles/models/sport_wheel.gd")
 
 ## Model, paint, what it carries, and for some a second paint with the height it reaches.
@@ -41,6 +42,7 @@ const FLEET: Array[Dictionary] = [
 ## Put a car of the fleet together below `car`. Returns the material that turns its wheels.
 static func build(car: Node3D, index: int) -> ShaderMaterial:
 	var entry: Dictionary = FLEET[index % FLEET.size()]
+	car.set_meta("body", StringName(entry.model))
 	var skin := ShaderMaterial.new()
 	skin.shader = SURFACE
 	skin.set_shader_parameter("look", load(LOOKS % entry.model))
@@ -49,13 +51,13 @@ static func build(car: Node3D, index: int) -> ShaderMaterial:
 	if entry.has("second"):
 		skin.set_shader_parameter("second", entry.second)
 		skin.set_shader_parameter("second_from", entry.up_to)
-	SportsCar.contact_shadow(car)
+	Preview._contact_shadow(car)
 	var kit: Node = (load(MODELS % entry.model) as PackedScene).instantiate()
 	for part: MeshInstance3D in kit.find_children("*", "MeshInstance3D", true, false):
 		if part.name not in ["Hull", "Trim", entry.extra]:
 			continue
 		var shown := MeshInstance3D.new()
-		# The race looks for the body under this name to light it.
+		# The race looks for the body under this name to light and to scratch it.
 		shown.name = "Body" if part.name == "Hull" else String(part.name)
 		shown.mesh = part.mesh
 		shown.material_override = skin
@@ -73,5 +75,5 @@ static func build(car: Node3D, index: int) -> ShaderMaterial:
 			wheel.position = Vector3(Wheel.CENTER_X * side, Wheel.RADIUS, z)
 			wheel.material_override = wheels
 			car.add_child(wheel)
-			SportsCar.wheel_house(car, side, z)
+			Preview._wheel_house(car, side, z)
 	return wheels

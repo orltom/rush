@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode cull_disabled;
 
+uniform bool detailed;
+uniform bool privacy_glass = false;
 varying vec3 local_position;
 
 void vertex() {
@@ -17,11 +19,13 @@ void fragment() {
 	float sheen = smoothstep(0.24, 0.48, reflected.y + reflected.x * 0.25);
 	tint += vec3(0.035, 0.031, 0.035) * (1.0 - sheen) + rim * 0.08;
 
-	float horizon = reflected.y + 0.14 * reflected.x;
-	tint += vec3(0.10, 0.066, 0.046) * exp(-abs(horizon - 0.35) * 5.0);
-	tint += vec3(0.04, 0.053, 0.084) * sky * sky;
-	float pillar = smoothstep(0.68, 0.73, abs(local_position.x));
-	trim = max(trim, pillar * (1.0 - smoothstep(0.02, 0.09, abs(local_position.z - 0.58))));
+	if (detailed) {
+		float horizon = reflected.y + 0.14 * reflected.x;
+		tint += vec3(0.10, 0.066, 0.046) * exp(-abs(horizon - 0.35) * 5.0);
+		tint += vec3(0.04, 0.053, 0.084) * sky * sky;
+		float pillar = smoothstep(0.68, 0.73, abs(local_position.x));
+		trim = max(trim, pillar * (1.0 - smoothstep(0.02, 0.09, abs(local_position.z - 0.58))));
+	}
 
 	// Fade the rear defroster wires before their spacing falls below two pixels.
 	float row = (local_position.y - 0.96) * 23.0;
@@ -31,7 +35,7 @@ void fragment() {
 	ALBEDO = vec3(0.008, 0.012, 0.021);
 	EMISSION = (tint + vec3(0.035, 0.024, 0.016) * wire) * (1.0 - 0.76 * trim);
 	// Opaque smoked rear glass keeps the cabin hidden while retaining sky reflections.
-	float rear = smoothstep(0.2, 0.62, local_position.z);
+	float rear = privacy_glass ? smoothstep(0.2, 0.62, local_position.z) : 0.0;
 	EMISSION *= 1.0 - 0.57 * rear;
 	ALBEDO *= 1.0 - 0.52 * rear;
 	ROUGHNESS = 0.13;

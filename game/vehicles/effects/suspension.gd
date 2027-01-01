@@ -5,9 +5,7 @@ extends RefCounted
 ## brakes, the body leans out of a bend and a hit lifts the struck end first. It watches
 ## the car and never changes how it drives.
 
-const RADIUS := 0.345
-const CENTER_X := 0.875
-const AXLES := Vector2(-1.31, 1.33)
+const Wheel := preload("res://vehicles/models/sport_wheel.gd")
 const NAMES: Array[String] = ["FrontLeft", "FrontRight", "RearLeft", "RearRight"]
 const GRAVITY := 9.81
 ## Natural frequency of the front and rear springs. The rear is a little quicker, so both
@@ -31,6 +29,10 @@ const FAR_AXLE := 0.22
 
 ## Height of each corner over its rest, in the order of NAMES.
 var travel := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+## Which end of the car a wreck throws up first: 1 the nose, -1 the tail.
+var lead := -1.0
+## True after a hit on the side. The axles then leave the road one after the other.
+var from_side := false
 var _speed := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _last_mps := 0.0
 var _last_lateral := 0.0
@@ -40,9 +42,6 @@ var _push := 0.0
 func advance(dt: float, car: VehicleController, curvature: float) -> void:
 	if car.reset_s > 0.0:
 		rest()
-		return
-	# The step time is zero until the first tick of the game. Nothing can move in it.
-	if dt <= 0.0:
 		return
 	var pace := car.speed_mps
 	var along := clampf((pace - _last_mps) / dt, -FELT_MPS2, FELT_MPS2)
@@ -77,8 +76,10 @@ func advance(dt: float, car: VehicleController, curvature: float) -> void:
 ## A contact kicks the corners. `at` is the contact point: x to the right, y ahead.
 func hit(strength_mps: float, at: Vector2, yaw: float) -> void:
 	var kick := HOP_MPS * pow(clampf(strength_mps / VehicleController.WRECK_MPS, 0.0, 1.0), 0.8)
-	if absf(at.x) < VehicleController.HALF_WIDTH_M - 0.01:
+	from_side = absf(at.x) >= VehicleController.CAR_WIDTH * 0.5 - 0.01
+	if not from_side:
 		# The struck end dips and the other one comes up.
+		lead = -1.0
 		for corner in range(4):
 			var end := 1.0 if corner < 2 else -1.0
 			_speed[corner] += kick * (-0.35 if end * at.y > 0.0 else 0.6)
@@ -86,12 +87,18 @@ func hit(strength_mps: float, at: Vector2, yaw: float) -> void:
 	var side := signf(at.x)
 	# A rail touches the corner the car points or slides into it with, not its middle.
 	var end := clampf(at.y * 1.2 + yaw * side * 7.0, -1.0, 1.0)
-	var lead := 1.0 if end >= 0.0 else -1.0
+	lead = 1.0 if end >= 0.0 else -1.0
 	for corner in range(4):
 		var near := (corner < 2) == (lead > 0.0)
 		var struck := (corner % 2 == 1) == (side > 0.0)
 		var share := 1.0 if near else FAR_AXLE
 		_speed[corner] += kick * share * (1.0 if struck else 0.15)
+
+
+## The car comes down after a flight and sinks into its springs.
+func land(strength_mps: float) -> void:
+	for corner in range(4):
+		_speed[corner] -= minf(strength_mps * 0.6, 3.6)
 
 
 func rest() -> void:
@@ -108,8 +115,8 @@ func body() -> Transform3D:
 	var tail := (travel[2] + travel[3]) * 0.5
 	var left := (travel[0] + travel[2]) * 0.5
 	var right := (travel[1] + travel[3]) * 0.5
-	var pitch := atan((nose - tail) / (AXLES.y - AXLES.x))
-	var roll := atan((right - left) / (CENTER_X * 2.0))
+	var pitch := atan((nose - tail) / (Wheel.AXLES.y - Wheel.AXLES.x))
+	var roll := atan((right - left) / (Wheel.CENTER_X * 2.0))
 	return Transform3D(
 		Basis.from_euler(Vector3(pitch, 0, roll)), Vector3(0, (nose + tail) * 0.5, 0)
 	)
@@ -126,7 +133,9 @@ func set_wheels(car: Node3D, steer_angle: float) -> void:
 			continue
 		var front := corner < 2
 		var side := -1.0 if corner % 2 == 0 else 1.0
-		var hub := Vector3(CENTER_X * side, RADIUS, AXLES.x if front else AXLES.y)
+		var hub := Vector3(
+			Wheel.CENTER_X * side, Wheel.RADIUS, Wheel.AXLES.x if front else Wheel.AXLES.y
+		)
 		hub.y += maxf(0.0, (pose * hub).y - hub.y - DROOP_M)
 		var turn := Basis(Vector3.UP, steer_angle if front else 0.0)
 		wheel.transform = back * Transform3D(turn, hub)
@@ -137,6 +146,6 @@ func set_wheels(car: Node3D, steer_angle: float) -> void:
 
 ## Coarse asphalt keeps the body alive at speed. The rear axle meets the same bump later.
 func _road(distance_m: float, front: bool, side: float, pace: float) -> float:
-	var at := distance_m - (AXLES.x if front else AXLES.y)
+	var at := distance_m - (Wheel.AXLES.x if front else Wheel.AXLES.y)
 	var wave := sin(at * 0.43 + side * 0.9) + 0.6 * sin(at * 0.97 + side * 2.1)
 	return 0.0035 * smoothstep(8.0, 45.0, pace) * wave

@@ -9,6 +9,7 @@ uniform int stripe_kind = 0;
 uniform int profile = 0;
 uniform sampler2D grille_normal : repeat_enable, filter_linear_mipmap;
 uniform sampler2D grille_orm : repeat_enable, filter_linear_mipmap;
+uniform bool gt_panels = false;
 uniform vec2 axles;
 uniform float radius;
 // Where the car is and which lights it passes, so the paint can mirror them.
@@ -23,6 +24,11 @@ uniform vec2 street_span = vec2(0.0);
 uniform vec2 street_strike = vec2(0.0);
 uniform float portal_gap = 20.0;
 uniform float lamp_clock = 100.0;
+// Marks from contacts on the left, right, front and rear of the body, each from 0 to 1.
+// They are cosmetic: scratches, dirt and a slight dent. The car drives as before.
+uniform vec4 scuffs = vec4(0.0);
+// Light of the nitro flames on the tail, from 0 to about 1.
+uniform float nitro_glow = 0.0;
 varying vec3 panel;
 
 float grain(vec2 p) {
@@ -35,6 +41,14 @@ float grain(vec2 p) {
 			dot(cell + vec2(0.0, 1.0), vec2(127.1, 311.7)),
 			dot(cell + vec2(1.0, 1.0), vec2(127.1, 311.7)))) * 43758.5453);
 	return mix(mix(corners.x, corners.y, f.x), mix(corners.z, corners.w, f.x), f.y);
+}
+
+// How strongly a point of the body is marked: x for the sides, y for the ends.
+vec2 marked(vec3 p) {
+	float side = p.x < 0.0 ? scuffs.x : scuffs.y;
+	float end = p.z < 0.0 ? scuffs.z : scuffs.w;
+	float belt = 1.0 - smoothstep(0.75, 1.05, p.y);
+	return vec2(side * smoothstep(0.6, 0.95, abs(p.x)), end * smoothstep(1.35, 2.05, abs(p.z))) * belt;
 }
 
 float arch(vec3 p) {
@@ -68,6 +82,11 @@ void vertex() {
 	float haunch = 1.0 - smoothstep(0.05, 0.42, arch(panel));
 	float waist = 1.0 - smoothstep(0.0, 0.38, abs(panel.y - 0.47));
 	VERTEX.x += sign(panel.x) * flank * (0.05 * haunch - 0.045 * waist);
+	// A slight dent where the body was hit.
+	vec2 hit = marked(panel);
+	float dent = smoothstep(0.35, 0.8, grain(panel.zy * 2.6 + 3.0));
+	VERTEX.x -= sign(panel.x) * hit.x * dent * 0.045;
+	VERTEX.z -= sign(panel.z) * hit.y * dent * 0.05;
 }
 
 // Rounded door cut, flush handle and hatch shut line in metres.
@@ -79,6 +98,12 @@ float panel_join(vec3 p) {
 	float flank = min(seam, length(handle) - 0.008) + max(0.0, 0.91 - abs(p.x));
 	float hatch = abs(abs(p.x) - 0.69 - 0.32 * (p.y - 0.87));
 	hatch += max(0.0, 1.49 - p.z) + max(0.0, 0.83 - p.y) + max(0.0, p.y - 0.97);
+	if (profile >= 3) {
+		float side = max(0.0, 0.93 - abs(p.x));
+		float split = abs(p.z - 0.22 + 0.08 * p.y);
+		float rear_handle = length(vec2(max(abs(p.z - 0.98) - 0.073, 0.0), p.y - 0.8));
+		flank = min(flank, side + min(split, rear_handle - 0.009));
+	}
 	float gap = min(flank, hatch);
 	float pixel = max(0.002, fwidth(gap));
 	return (1.0 - smoothstep(0.001, 0.004 + pixel, gap)) * min(1.0, 0.007 / pixel);
@@ -109,11 +134,19 @@ void fragment() {
 	vec3 coat = mix(paint, stripe, line) * mix(vec3(0.4, 0.31, 0.37), vec3(1.1, 1.17, 1.25), height);
 	float lip = smoothstep(0.055, 0.077, gap);
 	coat *= 0.36 + 0.64 * lip;
-	float joint = panel_join(panel);
+	// Scratches run along the body on the sides and across it on the ends.
+	vec2 hit = marked(panel);
+	float lines = hit.x * smoothstep(0.58, 0.74, grain(vec2(panel.z * 1.1, panel.y * 46.0)));
+	lines = max(lines, hit.y * smoothstep(0.58, 0.74, grain(vec2(panel.x * 1.4, panel.y * 46.0))));
+	float dirt = max(hit.x, hit.y) * smoothstep(0.3, 0.75, grain(panel.zy * 6.0 + panel.x * 4.0));
+	float worn = clamp(max(lines, 0.8 * dirt), 0.0, 1.0);
+	coat = mix(coat, vec3(0.06, 0.055, 0.05), 0.6 * dirt);
+	coat = mix(coat, vec3(0.34, 0.35, 0.37), lines);
+	float joint = gt_panels ? panel_join(panel) : 0.0;
 	ALBEDO = coat * (1.0 - 0.8 * joint);
-	METALLIC = 0.6;
-	ROUGHNESS = 0.2;
-	CLEARCOAT = 0.75;
+	METALLIC = 0.6 * (1.0 - worn);
+	ROUGHNESS = mix(0.2, 0.8, worn);
+	CLEARCOAT = 0.75 * (1.0 - worn);
 	CLEARCOAT_ROUGHNESS = 0.18;
 	// Under the tunnel roof the sky disappears from the paint.
 	float cover = smoothstep(tunnel.x - 3.0, tunnel.x + 5.0, station)
@@ -145,35 +178,42 @@ void fragment() {
 	}
 	float shoulder = exp(-abs(panel.y - 0.71 - 0.025 * panel.z) * 16.0);
 	sheen += fill * vec3(0.10, 0.069, 0.046) * shoulder * smoothstep(0.76, 1.0, abs(panel.x));
-	// Fine metallic flakes in the clear coat, filtered away at chase distance.
-	vec2 flake_uv = vec2(panel.x + panel.z * 0.57, panel.y + panel.z) * 220.0;
-	float flake = grain(flake_uv) - 0.5;
-	flake *= 1.0 - smoothstep(0.28, 1.1, length(fwidth(flake_uv)));
-	ROUGHNESS += flake * 0.095;
-	sheen *= 1.0 + flake * 0.24;
-	// Perforated surround with a satin bevel and a solid central plate mount.
-	vec2 uv = vec2(abs(panel.x), panel.y - 0.543);
-	float slope = profile == 1 ? -0.46 : (profile == 2 ? 0.91 : 0.34);
-	float span = profile == 1 ? 0.375 : (profile == 2 ? 0.805 : 0.776);
-	vec2 q = vec2(uv.x + uv.y * slope, abs(uv.y)) - vec2(span, 0.072);
-	float dist = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - 0.046;
-	float mask = step(1.8, panel.z) * (1.0 - smoothstep(-0.003, 0.003, dist));
-	// Four cells per repeat. The bake faces +Z with +Y up in vehicle space.
-	vec2 tile = vec2(panel.x / 0.152, -panel.y / 0.13164);
-	vec3 orm = texture(grille_orm, tile).rgb;
-	vec2 xy = texture(grille_normal, tile).rg * 2.0 - 1.0;
-	float bevel = smoothstep(-0.018, -0.009, dist);
-	float mesh = smoothstep(0.255, 0.27, uv.x) * (1.0 - bevel);
-	float weight = mask * mesh;
-	vec3 relief = mat3(VIEW_MATRIX * MODEL_MATRIX) * vec3(xy, 0.0);
-	NORMAL = normalize(NORMAL + relief * weight * 0.78);
-	AO = mix(1.0, orm.r, weight);
-	METALLIC = mix(METALLIC, orm.b, weight);
-	vec3 trim = vec3(0.14, 0.16, 0.19) * (0.075 + mesh * orm.b * orm.r + bevel);
-	ALBEDO = mix(ALBEDO, trim, mask);
-	ROUGHNESS = mix(ROUGHNESS, mix(0.56 - bevel * 0.28, orm.g, mesh), mask);
-	coat = mix(coat, trim, mask);
-	sheen *= 1.0 - mask * (0.92 - 0.52 * bevel);
-	sheen += mask * trim * fill * 0.95;
+	// Strongest around the two exhausts, fading up over the bumper and along the sills.
+	vec2 pipe = vec2(abs(panel.x) - 0.64, panel.y - 0.31);
+	float lit = exp(-9.0 * dot(pipe, pipe)) * smoothstep(1.2, 2.1, panel.z);
+	sheen += nitro_glow * lit * vec3(0.05, 0.17, 0.5);
+	if (gt_panels) {
+		// Fine metallic flakes in the clear coat, filtered away at chase distance.
+		vec2 flake_uv = vec2(panel.x + panel.z * 0.57, panel.y + panel.z) * 220.0;
+		float flake = grain(flake_uv) - 0.5;
+		flake *= 1.0 - smoothstep(0.28, 1.1, length(fwidth(flake_uv)));
+		ROUGHNESS += flake * 0.095 * (1.0 - worn);
+		sheen *= 1.0 + flake * 0.24;
+		// Perforated surround with a satin bevel and a solid central plate mount.
+		vec2 uv = vec2(abs(panel.x), panel.y - 0.543);
+		float slope = profile == 1 ? -0.46 : (profile == 2 ? 0.91 : 0.34);
+		float span = profile >= 3 ? 0.315 : profile == 1 ? 0.375 : (profile == 2 ? 0.805 : 0.776);
+		vec2 q = vec2(uv.x + uv.y * slope, abs(uv.y)) - vec2(span, 0.072);
+		float dist = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - 0.046;
+		float mask = step(1.8, panel.z) * (1.0 - smoothstep(-0.003, 0.003, dist));
+		// Four cells per repeat. The bake faces +Z with +Y up in vehicle space.
+		vec2 tile = vec2(panel.x / 0.152, -panel.y / 0.13164);
+		vec3 orm = texture(grille_orm, tile).rgb;
+		vec2 xy = texture(grille_normal, tile).rg * 2.0 - 1.0;
+		float bevel = smoothstep(-0.018, -0.009, dist);
+		float mesh = smoothstep(0.255, 0.27, uv.x) * (1.0 - bevel);
+		float weight = mask * mesh;
+		vec3 relief = mat3(VIEW_MATRIX * MODEL_MATRIX) * vec3(xy, 0.0);
+		NORMAL = normalize(NORMAL + relief * weight * 0.78);
+		AO = mix(1.0, orm.r, weight);
+		METALLIC = mix(METALLIC, orm.b, weight);
+		vec3 trim = vec3(0.14, 0.16, 0.19) * (0.075 + mesh * orm.b * orm.r + bevel);
+		ALBEDO = mix(ALBEDO, trim, mask);
+		ROUGHNESS = mix(ROUGHNESS, mix(0.56 - bevel * 0.28, orm.g, mesh), mask);
+		coat = mix(coat, trim, mask);
+		sheen *= 1.0 - mask * (0.92 - 0.52 * bevel);
+		sheen += mask * trim * fill * 0.95;
+	}
+	sheen *= 1.0 - 0.8 * worn;
 	EMISSION = (coat * fill * 0.13 + sheen * (OUTPUT_IS_SRGB ? 1.0 : 0.32)) * (1.0 - 0.8 * joint);
 }

@@ -1,15 +1,9 @@
-class_name SportsCar
 extends RefCounted
-## Puts a sports car together from its Blender model: paint, glass, lamps, plate and wheels.
 
+# Builds the neutral development cars from the shapes in CarBodies.
 const Fixture := preload("res://shared/fixture.gd")
 const Wheel := preload("res://vehicles/models/sport_wheel.gd")
-const Registration := preload("res://vehicles/models/registration.gd")
-const GRILLE_NORMAL := preload("res://vehicles/materials/grille_normal.png")
-const GRILLE_ORM := preload("res://vehicles/materials/grille_orm.png")
 const RING_SIZE := 80
-const MIRROR_ARM := Vector3(0.235, 0.075, 0.11)
-const MIRROR_CAP := Vector3(0.224, 0.107, 0.156)
 const RUBBER := Color("12141a")
 const TINT := Color("0b1118")
 const STEEL := Color("565b64")
@@ -22,90 +16,183 @@ static var _depths: Dictionary[String, Dictionary] = {}
 static var _deck := ""
 
 
-## Give a node the body, paint and livery of a car. Builds only when the body or the plate
-## changes and returns the material that turns its wheels. `slot` picks the plate number.
-static func dress(car: Node3D, definition: VehicleDefinition, look := {}) -> ShaderMaterial:
-	var color: Color = look.get("paint", definition.paint)
-	var slot: int = look.get("slot", 0)
-	var worn := "%s %d" % [definition.id, slot]
-	if car.get_meta("worn", "") != worn:
+static func racer(car: Node3D, definition: VehicleDefinition, look := {}) -> ShaderMaterial:
+	var livery := look.merged({"slot": 0})
+	return dress(
+		car, definition.body, look.get("paint", definition.paint), livery, true, definition.model
+	)
+
+
+## Give a node the body, paint and livery of a car. Builds only when the body changes and
+## returns the material that turns its wheels. The parts belong to this class: callers say
+## what they need, such as a car without headlights, and never free a part themselves.
+static func dress(
+	car: Node3D,
+	body: StringName,
+	color: Color,
+	look := {},
+	headlights := true,
+	model: PackedScene = null
+) -> ShaderMaterial:
+	var slot: int = look.get("slot", -1)
+	if (
+		car.get_meta("body", &"") != body
+		or car.get_meta("headlights", true) != headlights
+		or (car.get_meta("model") if car.has_meta("model") else null) != model
+		or car.get_meta("slot", -1) != slot
+	):
 		for part: Node in car.get_meta("parts", []):
 			car.remove_child(part)
 			part.free()
 		var before := car.get_children()
-		car.set_meta("wheels", _build(car, definition, color, slot))
-		car.set_meta("worn", worn)
-		car.set_meta("parts", car.get_children().filter(func(part): return not before.has(part)))
-	_repaint(car, color, look)
+		car.set_meta("wheels", build(car, color, true, body, headlights, model))
+		car.set_meta("model", model)
+		car.set_meta("slot", slot)
+		if slot >= 0:
+			var depth := _rear(0.0, 0.515)
+			preload("res://vehicles/models/registration.gd").mount(car, slot, depth + 0.024, body)
+		car.set_meta("body", body)
+		car.set_meta("headlights", headlights)
+		var parts: Array[Node] = []
+		for child in car.get_children():
+			if not before.has(child):
+				parts.append(child)
+		car.set_meta("parts", parts)
+	repaint(car, color, look)
 	return car.get_meta("wheels")
 
 
-static func _build(
-	car: Node3D, definition: VehicleDefinition, color: Color, slot: int
+static func build(
+	car: Node3D,
+	color: Color,
+	detailed := false,
+	body := CarBodies.DEFAULT,
+	headlights := true,
+	model: PackedScene = null
 ) -> ShaderMaterial:
-	var shape: Dictionary = CarBodies.SHAPES[definition.body]
+	var shape: Dictionary = CarBodies.SHAPES[body]
 	var cabin_z: float = shape.cabin_z
-	var lamps: StringName = shape.lamps
-	var wheels := ShaderMaterial.new()
-	wheels.shader = preload("res://vehicles/materials/wheel.gdshader")
-	wheels.set_shader_parameter("radius", Wheel.RADIUS)
-	contact_shadow(car)
-	_deck = definition.model.resource_path
-	_authored(car, definition.model, _paint(color, shape.profile))
-	_headlights(car)
-	_underbody(car, shape.sill)
+	var wheels: ShaderMaterial
+	var paint: ShaderMaterial
+	if detailed:
+		wheels = ShaderMaterial.new()
+		wheels.shader = preload("res://vehicles/materials/wheel.gdshader")
+		wheels.set_shader_parameter("radius", Wheel.RADIUS)
+		paint = ShaderMaterial.new()
+		paint.shader = PAINT_SHADER
+		paint.set_shader_parameter("paint", color)
+		paint.set_shader_parameter("axles", Wheel.AXLES)
+		paint.set_shader_parameter("radius", Wheel.RADIUS)
+	_contact_shadow(car)
+	_deck = "%s %s" % [body, detailed]
+	if model and detailed:
+		_deck += model.resource_path
+		paint.set_shader_parameter("gt_panels", true)
+		paint.set_shader_parameter(
+			"grille_normal", preload("res://vehicles/materials/grille_normal.png")
+		)
+		paint.set_shader_parameter("grille_orm", preload("res://vehicles/materials/grille_orm.png"))
+		paint.set_shader_parameter(
+			"profile", {&"muscle": 1, &"wedge": 2, &"sedan": 3, &"wagon": 4}.get(body, 0)
+		)
+		_authored(car, model, paint)
+	else:
+		_shell(car, shape.shell, color, paint, false, shape)
+	if detailed:
+		if headlights:
+			_headlights(car)
+		_underbody(car, shape.shell[0])
+	if not model or not detailed:
+		_shell(car, shape.glass, TINT, null, detailed, {"cabin_z": cabin_z, "glass": true})
+		_shell(car, shape.roof, color, paint, false, {"cabin_z": cabin_z})
+		_wing(car, shape.wing, color)
 	# The rear trim follows the curvature of the deck and wraps around both corners.
-	var wide := lamps != &"blade"
-	_band(car, -0.91, 0.91, 0.785, 0.195 if wide else 0.116, 0.004, TINT)
+	var optics: StringName = shape.lamps if model and detailed else &"plain"
+	var wide := optics in [&"rounds", &"bars", &"corners"]
+	var housing := 0.195 if wide else 0.116
+	_band(car, -0.91, 0.91, 0.785, housing, 0.004, TINT)
 	if not wide:
 		_band(car, -0.9, 0.9, 0.883, 0.04, 0.004, color)
 	_band(car, -0.84, 0.84, 0.302, 0.183, 0.004, RUBBER)
-	for side: int in [-1, 1]:
-		_lamps(car, side, lamps)
-		_band(car, side * 0.33, side * 0.83, 0.471, 0.062, 0.005, RUBBER)
-		_band(car, side * 0.36, side * 0.79, 0.477, 0.009, 0.009, STEEL)
-		_mirror(car, Vector3(side * 0.895, 0.99, cabin_z - 0.5), MIRROR_ARM, RUBBER)
-		_mirror(car, Vector3(side * 0.99, 1.025, cabin_z - 0.49), MIRROR_CAP, color)
-		_band(car, side * 0.59, side * 0.74, 0.494, 0.025, 0.006, Color("850f0a"))
-		_halo(car, side * 0.2, side * 0.95, 0.772, 0.21, 0.013, Color("ff1704"), lamps)
-		_pipe(car, side * 0.64, 0.049, 2.103, RUBBER)
-		var rim := Wheel.build(side)
-		for z: float in [Wheel.AXLES.x, Wheel.AXLES.y]:
+	for side in [-1, 1]:
+		_lamps(car, side, shape.lamps, optics)
+		if model and detailed and headlights:
+			_band(car, side * 0.33, side * 0.83, 0.471, 0.062, 0.005, RUBBER)
+			_band(car, side * 0.36, side * 0.79, 0.477, 0.009, 0.009, STEEL)
+		if detailed:
+			Fixture.add(
+				car,
+				Transform3D(Basis.IDENTITY, Vector3(side * 0.895, 0.99, cabin_z - 0.5)),
+				Vector3(0.235, 0.075, 0.11),
+				RUBBER,
+				false,
+				true
+			)
+			Fixture.add(
+				car,
+				Transform3D(Basis.IDENTITY, Vector3(side * 0.99, 1.025, cabin_z - 0.49)),
+				Vector3(0.224, 0.107, 0.156),
+				color,
+				false,
+				true
+			)
+			_band(car, side * 0.59, side * 0.74, 0.494, 0.025, 0.006, Color("850f0a"))
+		else:
+			_trim(car, Vector3(side * 0.92, 0.99, -0.50), Vector3(0.23, 0.08, 0.11), RUBBER)
+			_trim(car, Vector3(side * 1.02, 1.04, -0.49), Vector3(0.19, 0.085, 0.13), color)
+			_trim(
+				car, Vector3(side * 0.78, 0.50, 2.078), Vector3(0.15, 0.026, 0.06), Color("850f0a")
+			)
+		_halo(
+			car,
+			side * 0.2,
+			side * 0.95,
+			0.772,
+			0.21 if model and detailed else 0.3,
+			0.013,
+			Color("ff1704"),
+			optics
+		)
+		if model and detailed:
+			_pipe(car, side * 0.64, 0.049 if headlights else 0.035, 2.103, RUBBER)
+		else:
+			_pipe(car, side * 0.64, 0.059, 2.136, STEEL)
+			_pipe(car, side * 0.64, 0.045, 2.15, RUBBER)
+			for fin in [0.15, 0.33]:
+				_trim(car, Vector3(side * fin, 0.204, 2.113), Vector3(0.028, 0.13, 0.16), RUBBER)
+		var rim := Wheel.build(side) if detailed else null
+		for z in [Wheel.AXLES.x, Wheel.AXLES.y]:
 			var wheel := MeshInstance3D.new()
-			wheel.name = ("Front" if z < 0.0 else "Rear") + ("Left" if side < 0 else "Right")
-			wheel.mesh = rim
-			wheel.position = Vector3(Wheel.CENTER_X * side, Wheel.RADIUS, z)
-			wheel.material_override = wheels
-			car.add_child(wheel)
-			wheel_house(car, side, z)
+			if z < 0:
+				wheel.name = "FrontLeft" if side < 0 else "FrontRight"
+			else:
+				wheel.name = "RearLeft" if side < 0 else "RearRight"
+			if detailed:
+				wheel.mesh = rim
+				wheel.position = Vector3(Wheel.CENTER_X * side, Wheel.RADIUS, z)
+				wheel.material_override = wheels
+				car.add_child(wheel)
+				_wheel_house(car, side, z)
+			else:
+				var tire := CylinderMesh.new()
+				tire.top_radius = Wheel.RADIUS
+				tire.bottom_radius = Wheel.RADIUS
+				tire.height = 0.265
+				wheel.mesh = tire
+				wheel.position = Vector3(0.874 * side, Wheel.RADIUS, z)
+				wheel.rotation.z = PI / 2
+				_attach(car, wheel, RUBBER)
 	# Remember which trim parts carry the body colour, so the car can be repainted.
 	for child in car.get_children():
 		var part := child as MeshInstance3D
 		var surface := part.material_override as StandardMaterial3D if part else null
 		if surface and surface.albedo_color == color:
 			part.set_meta(PAINTED, true)
-	Registration.mount(car, slot, _rear(0.0, 0.515) + 0.024, shape.plate)
 	return wheels
 
 
-static func _paint(color: Color, profile: int) -> ShaderMaterial:
-	var paint := ShaderMaterial.new()
-	paint.shader = PAINT_SHADER
-	paint.set_shader_parameter("paint", color)
-	paint.set_shader_parameter("axles", Wheel.AXLES)
-	paint.set_shader_parameter("radius", Wheel.RADIUS)
-	paint.set_shader_parameter("grille_normal", GRILLE_NORMAL)
-	paint.set_shader_parameter("grille_orm", GRILLE_ORM)
-	paint.set_shader_parameter("profile", profile)
-	return paint
-
-
-static func _mirror(car: Node3D, at: Vector3, size: Vector3, color: Color) -> void:
-	Fixture.add(car, Transform3D(Basis.IDENTITY, at), size, color, false, true)
-
-
 ## Import rigid panels in vehicle coordinates. All enamel shares this driver's
-## shader so street reflections and liveries follow the whole car.
+## shader so street reflections, scratches and liveries follow the whole car.
 static func _authored(car: Node3D, model: PackedScene, paint: ShaderMaterial) -> void:
 	var trim := ShaderMaterial.new()
 	trim.shader = preload("res://vehicles/materials/gt_trim.gdshader")
@@ -122,7 +209,8 @@ static func _authored(car: Node3D, model: PackedScene, paint: ShaderMaterial) ->
 		elif part.name == &"Exhaust":
 			_attach(car, part, Color("91979e"))
 		elif part.name == &"Glazing":
-			_glaze(car, part)
+			_attach(car, part, TINT, false, true, true)
+			part.material_override.set_shader_parameter("privacy_glass", true)
 		else:
 			part.material_override = paint
 			car.add_child(part)
@@ -132,22 +220,24 @@ static func _authored(car: Node3D, model: PackedScene, paint: ShaderMaterial) ->
 
 
 ## Tail lamps tell the bodies apart from behind, where the player sees them most.
-static func _lamps(car: Node3D, side: int, kind: StringName) -> void:
+static func _lamps(car: Node3D, side: int, kind: StringName, optics: StringName) -> void:
 	var red := Color("ff361c")
 	match kind:
 		&"bars":
 			for i in range(3):
 				var x := 0.36 + 0.19 * i
-				_band(car, side * x, side * (x + 0.14), 0.80, 0.16, 0.009, red, kind)
+				_band(car, side * x, side * (x + 0.14), 0.80, 0.16, 0.009, red, optics)
 		&"rounds":
 			for x: float in [0.44, 0.68]:
-				_band(car, side * x, side * (x + 0.19), 0.79, 0.17, 0.009, red, kind)
+				_band(car, side * x, side * (x + 0.19), 0.79, 0.17, 0.009, red, optics)
+		&"corners":
+			_band(car, side * 0.60, side * 0.93, 0.84, 0.15, 0.009, red, optics)
 		_:
-			_band(car, side * 0.27, side * 0.9, 0.79, 0.084, 0.009, red, kind)
+			_band(car, side * 0.27, side * 0.9, 0.79, 0.084, 0.009, red, optics)
 
 
-## Close the body from below and hang the parts under it: exhaust with silencer, drive
-## shaft, axle carriers and the arms that hold the wheels.
+## Close the body from below and hang the parts under it that a tumbling car shows: exhaust
+## with silencer, drive shaft, axle carriers and the arms that hold the wheels.
 static func _underbody(car: Node3D, sill: Vector3) -> void:
 	var mesh := SurfaceTool.new()
 	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -209,7 +299,7 @@ static func _rod(car: Node3D, from: Vector3, to: Vector3, radius: float, color: 
 
 
 ## A dark, closed housing around each wheel. Without it one looks through the car.
-static func wheel_house(car: Node3D, side: int, z: float) -> void:
+static func _wheel_house(car: Node3D, side: int, z: float) -> void:
 	const STEPS := 28
 	const FLOOR := 0.17
 	var reach := Wheel.RADIUS + 0.062
@@ -249,9 +339,21 @@ static func wheel_house(car: Node3D, side: int, z: float) -> void:
 	car.add_child(part)
 
 
+static func _wing(car: Node3D, kind: StringName, color: Color) -> void:
+	if kind == &"lip":
+		_trim(car, Vector3(0, 0.995, 1.90), Vector3(1.62, 0.07, 0.24), color)
+		_trim(car, Vector3(0, 1.035, 2.0), Vector3(1.62, 0.018, 0.05), RUBBER)
+	elif kind == &"tall":
+		_trim(car, Vector3(0, 1.235, 1.93), Vector3(1.78, 0.035, 0.32), RUBBER)
+		_trim(car, Vector3(0, 1.262, 2.08), Vector3(1.78, 0.03, 0.035), color)
+		for side in [-1, 1]:
+			_trim(car, Vector3(side * 0.52, 1.08, 1.90), Vector3(0.04, 0.30, 0.2), RUBBER)
+			_trim(car, Vector3(side * 0.90, 1.23, 1.93), Vector3(0.025, 0.14, 0.36), color)
+
+
 ## Give a built car another paint without rebuilding it.
-static func _repaint(car: Node3D, color: Color, look := {}) -> void:
-	for child: Node in car.get_meta("parts"):
+static func repaint(car: Node3D, color: Color, look := {}) -> void:
+	for child in car.get_children():
 		var part := child as MeshInstance3D
 		if part == null:
 			continue
@@ -466,7 +568,7 @@ static func _headlights(car: Node3D) -> void:
 	car.add_child(beam)
 
 
-static func contact_shadow(car: Node3D) -> void:
+static func _contact_shadow(car: Node3D) -> void:
 	var patch := MeshInstance3D.new()
 	patch.name = "Contact"
 	var plane := PlaneMesh.new()
@@ -480,31 +582,118 @@ static func contact_shadow(car: Node3D) -> void:
 	car.add_child(patch)
 
 
-static func _trim(car: Node3D, at: Vector3, size: Vector3, color: Color) -> void:
+static func _smooth_profile(sections: Array) -> Array:
+	var result := []
+	for i in range(sections.size() - 1):
+		var a: Vector3 = sections[i]
+		for step in range(3):
+			result.append(
+				a.cubic_interpolate(
+					sections[i + 1],
+					sections[maxi(i - 1, 0)],
+					sections[mini(i + 2, sections.size() - 1)],
+					step / 3.0
+				)
+			)
+	result.append(sections.back())
+	return result
+
+
+static func _shell(
+	car: Node3D,
+	sections: Array,
+	color: Color,
+	paint: ShaderMaterial = null,
+	detailed_glass := false,
+	shape := {}
+) -> void:
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var body: bool = shape.has("shell")
+	var glazing: bool = shape.has("glass") and not body
+	var shift: float = 0.0 if body else shape.get("cabin_z", 0.0)
+	var tilt: float = shape.get("wedge", 0.0)
+	var exponent := 0.42 if body else 0.82
+	var last := PackedVector3Array()
+	if paint or detailed_glass:
+		sections = _smooth_profile(sections)
+		if body:
+			exponent = shape.edge
+	for section: Vector3 in sections:
+		var ring := PackedVector3Array()
+		for i in range(RING_SIZE):
+			var angle := TAU * i / RING_SIZE
+			# Below the belt the plan is boxier, so the bumpers wrap around the wheels.
+			var plan := exponent
+			if body and paint:
+				plan = lerpf(minf(0.25, exponent), exponent, smoothstep(0.52, 0.80, section.x))
+			var x := signf(cos(angle)) * pow(absf(cos(angle)), plan)
+			var z := signf(sin(angle)) * pow(absf(sin(angle)), plan)
+			var flare := smoothstep(0.40, 0.83, absf(x)) * smoothstep(0.42, 0.84, absf(z))
+			var shoulder := (
+				0.068 * flare * (1.0 - smoothstep(0.87, 0.96, section.x)) if body else 0.0
+			)
+			var lift := tilt * z * section.z * smoothstep(0.35, 0.8, section.x)
+			ring.append(Vector3(x * section.y, section.x + shoulder + lift, z * section.z + shift))
+		if not last.is_empty():
+			for i in range(RING_SIZE):
+				var j := (i + 1) % RING_SIZE
+				for point: Vector3 in [last[i], last[j], ring[i], ring[i], last[j], ring[j]]:
+					mesh.add_vertex(point)
+		last = ring
+	for i in range(1, RING_SIZE - 1):
+		for point: Vector3 in [last[0], last[i], last[i + 1]]:
+			mesh.add_vertex(point)
+	mesh.index()
+	mesh.generate_normals()
+	var part := MeshInstance3D.new()
+	part.mesh = mesh.commit()
+	if body:
+		part.name = "Body"
+		_keep_deck(part.mesh)
+	if paint:
+		part.material_override = paint
+		car.add_child(part)
+	else:
+		_attach(car, part, color, false, glazing, detailed_glass)
+
+
+static func _trim(car: Node3D, at: Vector3, size: Vector3, color: Color, lit: bool = false) -> void:
 	var part := MeshInstance3D.new()
 	var shape := BoxMesh.new()
 	shape.size = size
 	part.mesh = shape
 	part.position = at
-	_attach(car, part, color)
+	_attach(car, part, color, lit)
 
 
-static func _glaze(car: Node3D, part: MeshInstance3D) -> void:
-	var glass := ShaderMaterial.new()
-	glass.shader = preload("res://vehicles/materials/glass.gdshader")
-	part.material_override = glass
-	car.add_child(part)
-
-
-static func _attach(car: Node3D, part: MeshInstance3D, color: Color) -> void:
+static func _attach(
+	car: Node3D,
+	part: MeshInstance3D,
+	color: Color,
+	lit: bool = false,
+	glazing := false,
+	detailed_glass := false
+) -> void:
+	if glazing:
+		var glass := ShaderMaterial.new()
+		glass.shader = preload("res://vehicles/materials/glass.gdshader")
+		glass.set_shader_parameter("detailed", detailed_glass)
+		part.material_override = glass
+		car.add_child(part)
+		return
 	var surface := StandardMaterial3D.new()
 	surface.albedo_color = color
 	surface.cull_mode = BaseMaterial3D.CULL_DISABLED
 	surface.roughness = 0.86 if color == RUBBER else 0.22
-	if color != RUBBER:
+	if color != RUBBER and not lit:
 		surface.metallic = 0.38
 		surface.clearcoat_enabled = true
 		surface.clearcoat = 0.68
 		surface.clearcoat_roughness = 0.20
+	if lit:
+		surface.emission_enabled = true
+		surface.emission = color
+		surface.emission_energy_multiplier = 2.3
 	part.material_override = surface
 	car.add_child(part)

@@ -16,6 +16,7 @@ No author endorses this game. The sounds come without warranty.
 | --- | --- | --- | --- |
 | Engines and exhausts | Engine series `su-mid`, `v8f` and `tsp`, recorded in Engine Simulator | CryHam | [Stunt Rally 3](https://github.com/stuntrally/stuntrally3/blob/8d5b2fa95b050af3e59f0ba7076fbad978450605/data/sounds/_sounds.txt) |
 | Contacts, crashes, gear changes and the start of nitro | metal medium hit, metal hits medium 1, metal hits light 1, metal thump, big metal side impact 1 and 2, metal crash 1, metal roll cage hits heavy 1, metal screech and scraping | Halleck, edited by CryHam | [Stunt Rally 3 crash credits](https://github.com/stuntrally/stuntrally3/blob/8d5b2fa95b050af3e59f0ba7076fbad978450605/data/sounds/_crash.txt), [Freesound](https://freesound.org/people/Halleck/) sounds 121668, 121665, 121664, 121685, 121621, 121622, 121655, 121669, 121677 |
+| Crash into the sea | large splashes | CGEffex, edited by CryHam | [Freesound 98335](https://freesound.org/people/CGEffex/sounds/98335/) |
 
 ## CC BY 3.0
 
@@ -42,5 +43,5 @@ The CC0 clips for glass, nitro and bangs were taken from the
 as a whole is CC BY-NC. Its licence file lists the licence of each clip, and only clips
 marked CC0 are used here.
 
-The music of the short coast and the race signals are original work for Pacific Rush. They
+The music of Pacific Highway and the race signals are original work for Pacific Rush. They
 use no recordings of others.

@@ -13,6 +13,7 @@ const TAKES := {
 	&"rail": 3,
 	&"wreck_car": 3,
 	&"wreck_rail": 3,
+	&"wreck_edge": 2,
 }
 ## Below this closing speed nothing is heard.
 const FAINT_MPS := 0.4
@@ -65,16 +66,18 @@ func advance(dt: float) -> void:
 
 ## What happened to this car in this tick. `wrecked` is true in the tick of a crash.
 static func kind_of(car: VehicleController, road: TrackQuery, wrecked: bool) -> StringName:
-	var reach := road.half_width_m - VehicleController.HALF_WIDTH_M - 0.1
+	var reach := road.rail_at(car.distance_m, car.offset_m) - VehicleController.NOSE_REACH_M - 0.1
 	var at_rail := absf(car.offset_m) >= reach and car.hit_at.y == 0.0
 	at_rail = at_rail and car.hit_at.x * car.offset_m > 0.0
 	if wrecked:
+		if car.wreck_over:
+			return &"wreck_edge"
 		return &"wreck_rail" if at_rail else &"wreck_car"
 	if at_rail:
 		return &"graze" if car.hit_mps < GRAZE_MPS else &"rail"
 	if car.hit_mps < TOUCH_MPS:
 		return &"touch"
-	var side := absf(car.hit_at.x) >= VehicleController.HALF_WIDTH_M - 0.01
+	var side := absf(car.hit_at.x) >= VehicleController.CAR_WIDTH * 0.5 - 0.01
 	return &"swipe" if side else &"ram"
 
 
@@ -97,6 +100,16 @@ func hit(car: VehicleController, road: TrackQuery, place: Vector3, wrecked: bool
 			return
 	_recent.append({"kind": kind, "place": place})
 	_play(kind, place, strength_of(car), car.profile.mass_kg)
+
+
+## Something heavy hits the road.
+func thud(place: Vector3, strength: float) -> void:
+	_play(&"wreck_edge", place, clampf(strength * 0.6, 0.2, 0.8), 2600.0)
+
+
+## A car comes down on its wheels. The blow is dull, whatever the car is made of.
+func land(car: VehicleController, place: Vector3) -> void:
+	_play(&"ram", place, clampf(car.landing_mps / 9.0, 0.1, 0.9), car.profile.mass_kg * 1.8)
 
 
 func _play(kind: StringName, place: Vector3, strength: float, mass_kg: float) -> void:
