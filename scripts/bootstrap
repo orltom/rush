@@ -25,7 +25,7 @@ case "${1:-task}" in
     ./task --version
     exit 0
     ;;
-  tools) ;;
+  tools|milestone) ;;
   *) exit 2 ;;
 esac
 lint=actionlint_1.7.9_$host.tar.gz
@@ -38,7 +38,17 @@ unzip -qo "$archive"
 if [[ $host == linux* ]]; then
   ln -sf "${archive%.zip}" godot
   touch _sc_
+  dest=editor_data/export_templates/4.5.1.stable
+  template=linux_release.x86_64
 else
   ln -sf Godot.app/Contents/MacOS/Godot godot
+  dest="$HOME/Library/Application Support/Godot/export_templates/4.5.1.stable"
+  template=macos.zip
+fi
+if [[ ${1:-} == milestone ]]; then
+  pack=Godot_v4.5.1-stable_export_templates.tpz
+  fetch "$pack" "$base" 512 godot.sha512
+  mkdir -p "$dest"
+  unzip -jo "$pack" "templates/$template" -d "$dest"
 fi
 ./godot --version
