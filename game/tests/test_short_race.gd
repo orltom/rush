@@ -30,7 +30,7 @@ func _play() -> void:
 	var player := race.player.vehicle
 	var grid := player.distance_m
 	_expect(not overlay.visible, "The menu closes when the race starts")
-	_expect(race.rank(race.player) == 2, "The player starts behind the rival")
+	_expect(race.rank(race.player) == 6, "The player starts behind the rival")
 	_key(KEY_W, true)
 	for tick in range(30):
 		await physics_frame
@@ -55,11 +55,14 @@ func _play() -> void:
 	# Then crossing the line presents a result immediately and freezes the clock.
 	var time := race.player.finish_s
 	var rank := race.result_rank
-	var expected_rank := 2 if race.rival.finished() and race.rival.finish_s <= time else 1
+	var expected_rank := 1
+	for entrant in race.entrants:
+		if entrant != race.player and entrant.finished() and entrant.finish_s <= time:
+			expected_rank += 1
 	_expect(race.phase == RaceDirector.Phase.FINISHED and overlay.visible, "Result at the finish")
 	_expect(player.distance_m == race.road.length_m and time > 0.0, "The player finished")
 	_expect(rank == expected_rank, "The result reflects who reached the line first")
-	_expect("Rank %d / 2" % rank in headline.text, "The player can read their rank")
+	_expect("Rank %d / 6" % rank in headline.text, "The player can read their rank")
 	_expect("Time %.2f s" % time in headline.text, "The player can read their time")
 	await physics_frame
 	await physics_frame
