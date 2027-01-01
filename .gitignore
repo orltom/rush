@@ -1,0 +1,13 @@
+.tools/
+.venv/
+.godot/
+build/
+reports/
+*.log
+.env*
+export_credentials.cfg
+
+!.envrc
+.direnv/
+.task/
+__pycache__/

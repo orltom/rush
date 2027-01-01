@@ -1,0 +1,49 @@
+version: '3'
+
+tasks:
+  setup:
+    desc: Install the pinned development tools
+    deps: [tools, python-tools]
+
+  tools:
+    internal: true
+    run: once
+    status:
+      - test "$(.tools/godot --version)" = "4.5.1.stable.official.f62fdbde1"
+      - .tools/actionlint -version | grep -Fx 1.7.9
+    cmds:
+      - scripts/bootstrap tools
+
+  python-tools:
+    internal: true
+    run: once
+    sources:
+      - scripts/requirements.txt
+    generates:
+      - .venv/bin/gdformat
+      - .venv/bin/gdlint
+    cmds:
+      - python3 -m venv .venv
+      - .venv/bin/python -m pip install -r scripts/requirements.txt
+
+  run:
+    desc: Launch the current project
+    deps: [tools]
+    cmds:
+      - scripts/check-import
+      - .tools/godot --path game
+
+  format:
+    desc: Format GDScript files
+    deps: [python-tools]
+    cmds:
+      - .venv/bin/gdformat game/
+
+  check:
+    desc: Check GDScript, GitHub Actions and Godot import
+    deps: [setup]
+    cmds:
+      - .venv/bin/gdformat --check game/
+      - .venv/bin/gdlint game/
+      - .tools/actionlint
+      - scripts/check-import
