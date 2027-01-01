@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p .tools
+cd .tools
+case "$(uname -sm)" in
+  'Linux x86_64') host=linux_amd64; editor=linux.x86_64 ;;
+  'Darwin arm64') host=darwin_arm64; editor=macos.universal ;;
+  *) echo "Unsupported platform: $(uname -sm)" >&2; exit 2 ;;
+esac
+fetch() {
+  local file=$1 url=$2 algorithm=$3 manifest=$4
+  if [[ ! -f "$file" ]]; then
+    echo "Loading $file"
+    curl -fL --progress-bar "$url/$file" -o "$file.part"
+    mv "$file.part" "$file"
+  fi
+  grep -F "  $file" "../scripts/$manifest" | shasum -a "$algorithm" -c -
+}
+case "${1:-task}" in
+  task)
+    archive=task_$host.tar.gz
+    fetch "$archive" https://github.com/go-task/task/releases/download/v3.45.4 256 task.sha256
+    tar xzf "$archive" task
+    ./task --version
+    exit 0
+    ;;
+  tools) ;;
+  *) exit 2 ;;
+esac
+lint=actionlint_1.7.9_$host.tar.gz
+fetch "$lint" https://github.com/rhysd/actionlint/releases/download/v1.7.9 256 actionlint.sha256
+tar xzf "$lint" actionlint
+base=https://github.com/godotengine/godot/releases/download/4.5.1-stable
+archive=Godot_v4.5.1-stable_$editor.zip
+fetch "$archive" "$base" 512 godot.sha512
+unzip -qo "$archive"
+if [[ $host == linux* ]]; then
+  ln -sf "${archive%.zip}" godot
+  touch _sc_
+else
+  ln -sf Godot.app/Contents/MacOS/Godot godot
+fi
+./godot --version
