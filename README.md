@@ -20,7 +20,19 @@ I had no game development experience. I used Claude Code on the web and Codex Cl
 
 Before coding, I prepared [ADRs](docs/adr/) (short records of technical decisions), [design principles](docs/principles/) (rules for how the game should play, look and be built), an [architecture overview](docs/ARCHITECTURE.md), and [work packages](../../issues) with clear goals and checks. Would that preparation help the agents make good decisions on their own, or get in their way?
 
-I used Given/When/Then tests to check the race flow. The [experiment notes](docs/EXPERIMENT.md) describe what we tried. I'll add my own assessment after reviewing the experiment.
+I used Given/When/Then tests to check the race flow. The [experiment notes](docs/EXPERIMENT.md) describe what we tried.
+
+### What I learned
+
+- **I would write fewer, shorter ADRs and principles.** When I gave the agents too many detailed rules, we spent time going back and forth over decisions that had little impact on the game. Next time I’d keep the written guidance focused on decisions that matter to the implementation.
+- **Research and discussion before coding helped me most.** Upfront planning took hours. The most valuable part for me was asking the agents to research options and discussing the trade-offs with them before they wrote code.
+- **Clear working agreements made feedback fast.** Claude and Codex could work on separate tasks and push changes early. I could playtest and give feedback while they kept going, and they only paused when they needed a decision from me.
+- **Working in the cloud was convenient.** Running builds and tests remotely felt slower than running them locally, but I could check progress and steer the work from my phone. Being able to check in from anywhere also made it harder to switch off.
+- **Visual references helped me work with little game engine knowledge.** I described what I wanted using examples and comparisons. I was surprised by how well the agents translated them into changes to the game and how much of the Blender work they handled on their own.
+- **Code structure needed a separate review.** I sometimes had to ask for a second pass to check whether the code belonged in the right components and whether the interfaces between them made sense, even after a change played well.
+- **The agents helped manage the project.** They turned discussions into GitHub issues, broke work into smaller tasks and kept the project board up to date.
+
+These are my impressions from one project. I don’t know how much the ADRs, design principles or work packages each contributed to the result.
 
 ## Download and play
 
