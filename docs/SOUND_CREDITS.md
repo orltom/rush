@@ -4,8 +4,8 @@ Pacific Rush uses edited versions of the sounds below. All were cut, mixed, filt
 changed in pitch. The [sound source manifest](../tools/audio/sources.json) pins the exact files and their checksums.
 
 All sounds here are free of charge and allow commercial use and publication. CC BY asks for
-the author, the licence, a link and a note about changes. This file does that. Keep it with
-the game when a package is released.
+the author, the licence, a link and a note about changes. This file does that. `scripts/build`
+puts it into every package.
 No author endorses this game. The sounds come without warranty.
 
 ## CC BY 4.0

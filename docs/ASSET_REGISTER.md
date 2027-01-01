@@ -13,6 +13,7 @@ Third-party material used in the game. See the [project license](../LICENSE.md) 
 | Lettering on the billboards | [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat) in [posters.py](../tools/blender/scenery/posters.py) | SIL OFL 1.1 applies to the font. The image contains rendered text. The font file is not part of this project. |
 | Instruments in the music of Alpine Pass and Red Canyon | [Sound credits](SOUND_CREDITS.md) and [instrument manifest](../tools/audio/instruments.json) | CC BY 4.0, CC BY 3.0 and CC0 for the respective samples. The compositions are original. |
 | Text on the plates and badges of everyday cars | DejaVu Sans Bold in the [export script](../tools/blender/everyday_cars/export.py) | [DejaVu Fonts terms](https://dejavu-fonts.github.io/License.html). The images contain rendered text. The font file is not part of this project. |
+| Game engine and export templates | [Godot 4.5.1](https://github.com/godotengine/godot/tree/4.5.1-stable), [checksums](../scripts/godot.sha512) | [Godot MIT license](../licenses/Godot-MIT.txt) and [component notices](../licenses/Godot-COPYRIGHT.txt). The lettering in the game uses the font that comes with Godot. |
 
 The music of all three tracks, the wind of the snowstorm, and the countdown, GO and finish signals are original work. Their scripts are in [tools/audio](../tools/audio/).
 
