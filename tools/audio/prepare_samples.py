@@ -127,6 +127,8 @@ def level(signal, rms_db):
 # Series, engine speeds in thousands, and size for bangs and shift sounds.
 ENGINES = {
     "balanced": ("su-mid", [1, 2, 4, 6, 8], 1.0),
+    "power": ("v8f", [1, 2, 4, 6], 0.84),
+    "handling": ("tsp", [1, 2, 4, 6, 8], 1.16),
 }
 
 

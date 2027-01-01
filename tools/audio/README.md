@@ -1,6 +1,6 @@
 # Sound and music
 
-Engine, tyres, wind, nitro and crashes come from openly licensed files by other authors.
+Engines, tyres, wind, nitro and crashes come from openly licensed files by other authors.
 The race signals and the coastal music are synthesised here.
 [Sound credits](../../docs/SOUND_CREDITS.md) names every author and licence. The game,
 `task setup`, `task check` and CI never run these scripts. They use the committed files.
@@ -26,7 +26,7 @@ fit this project. Add each new file to `sources.json` and to the credits.
 
 | Kind | Format | Place |
 | --- | --- | --- |
-| Voice of the car: engine, exhaust, bangs, gears | WAV, mono, 16 bit | `game/vehicles/sounds/balanced/` |
+| Voice of a car: engine, exhaust, bangs, gears | WAV, mono, 16 bit | `game/vehicles/sounds/<car>/` |
 | Tyres, brakes, nitro, wind | WAV, mono, 16 bit | `game/vehicles/sounds/driving/` |
 | Contacts and crashes, numbered takes | WAV, mono, 16 bit | `game/vehicles/sounds/impacts/` |
 | Countdown, GO, finish | WAV, mono, 16 bit | `game/audio/` |
@@ -40,7 +40,14 @@ bus instead of in the file.
 - Commit the `.import` file with each sound. It holds the loop setting. Loops need
   `edit/loop_mode=2` for WAV and `loop=true` for Ogg Vorbis.
 - WAV files are packed as Quite OK Audio, the Godot default.
-- Engine loops off the throttle and the exhaust are stored at 22.05 kHz. They are dark.
+- Engine loops off the throttle and exhausts are stored at 22.05 kHz. They are dark.
+
+## Add a car or a landscape
+
+- Car: create a `VehicleSound` with its loops and gears and set it as `sound` in the
+  `VehicleDefinition`. Without one the car borrows the balanced voice.
+- Landscape: set `music` in the `TrackDefinition` to a looping piece. It runs on from the
+  menu through the race without a restart.
 
 ## Mix
 
