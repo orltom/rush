@@ -10,8 +10,8 @@ packaged game.
 
 ## Game components
 
-Pacific Highway, three cars, five rivals, civilian traffic, menus and best times
-are in place. Alpine Pass and Red Canyon will use the same components.
+Pacific Highway, Alpine Pass and Red Canyon share these components. They differ in
+their sections, landscape and music.
 
 | Component | Interface |
 | --- | --- |

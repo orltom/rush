@@ -20,7 +20,7 @@ scripts/bootstrap task
 
 Run `.tools/task run` to play.
 
-- **Menu:** choose a row with up and down, and change it with left and right. Press Enter to race on Pacific Highway against five rivals. G changes the graphics preset, R the resolution mode, F11 fullscreen and N the sound.
+- **Menu:** choose a row with up and down, and change it with left and right. Pick one of three cars and one of three tracks: Pacific Highway, Alpine Pass or Red Canyon. Press Enter to race against five rivals. G changes the graphics preset, R the resolution mode, F11 fullscreen and N the sound.
 - **Race:** use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro and Space for the handbrake. Esc pauses the race and opens the pause menu.
 
 The game keeps your settings and the ten best times of each track on your device. The 3D view needs a window of at least 1920 × 1080 pixels.
