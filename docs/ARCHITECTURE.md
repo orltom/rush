@@ -11,7 +11,7 @@ packaged game.
 ## Game components
 
 This table describes the target architecture. The short course currently has
-one player car, five rivals, civilian traffic and keyboard controls.
+one player car, five rivals, civilian traffic, sound and keyboard controls.
 
 | Component | Interface |
 | --- | --- |

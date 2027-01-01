@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="VehicleSound" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_sound.gd" id="1"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_1_on.wav" id="2"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_2_on.wav" id="3"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_3_on.wav" id="4"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_4_on.wav" id="5"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_5_on.wav" id="6"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_1_off.wav" id="7"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_2_off.wav" id="8"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_3_off.wav" id="9"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_4_off.wav" id="10"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/engine_5_off.wav" id="11"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/shift_up.wav" id="12"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/shift_down.wav" id="13"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/exhaust.wav" id="14"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/pop_1.wav" id="15"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/pop_2.wav" id="16"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/balanced/pop_3.wav" id="17"]
+
+[resource]
+script = ExtResource("1")
+on_load = Array[AudioStream]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
+off_load = Array[AudioStream]([ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11")])
+loop_rpm = PackedFloat32Array(1000, 2000, 4000, 6000, 8000)
+idle_rpm = 900.0
+redline_rpm = 7200.0
+gear_tops_mps = PackedFloat32Array(17, 28, 40, 54, 70, 105)
+shift_s = 0.14
+shift_up = ExtResource("12")
+shift_down = ExtResource("13")
+exhaust = ExtResource("14")
+pops = Array[AudioStream]([ExtResource("15"), ExtResource("16"), ExtResource("17")])

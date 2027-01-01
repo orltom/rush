@@ -1,0 +1,164 @@
+{
+  "repos": {
+    "stuntrally": "stuntrally/stuntrally3/8d5b2fa95b050af3e59f0ba7076fbad978450605",
+    "esc50": "karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+    "bugged": "esensar/bugged-racing/de0f97c7e0148968bbe65eda513c1dfc7060292e"
+  },
+  "files": {
+    "crash/01": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/01.wav",
+      "sha256": "5af4b02582b6e45e4eddbc1df30aa80f23dcd9b3f002dde2c55abaa6c29781ba"
+    },
+    "crash/02": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/02.wav",
+      "sha256": "02a9ee84d115cf063a1a1ad7ccad4c263c45571dd22be7255574d776f97f9d95"
+    },
+    "crash/03": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/03.wav",
+      "sha256": "8572fccd38a6e85d9496bea6b3801ffdc2dcd1200130510224ab3d7a6f920bb1"
+    },
+    "crash/04": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/04.wav",
+      "sha256": "b402a2ec8754e0e4388b41266228c5fd4ca2547c00ec936d95528869c8b0bd3a"
+    },
+    "crash/05": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/05.wav",
+      "sha256": "45fff4b41dace9a8c98a9d8419aea51b825d12d5a2f523da289e446f61175bdf"
+    },
+    "crash/06": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/06.wav",
+      "sha256": "996efedf4e995cdca08377d558884796c82eca4832dcdf40f0433381e6ca9997"
+    },
+    "crash/07": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/07.wav",
+      "sha256": "0bdbe9441d4c63736969f3e63abf4ed835deec6297990db37f7177b0547020cc"
+    },
+    "crash/08": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/08.wav",
+      "sha256": "4cf450d279460b640afe000248a9ffbc16e2e91edf3ebb9b89fb22d750fef409"
+    },
+    "crash/09": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/09.wav",
+      "sha256": "dfdef4a6bfbb9421ea94f9e598d934b60f5a41f1f902fa94a1c110143d1b9061"
+    },
+    "crash/10": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/10.wav",
+      "sha256": "5755b9ea9a8a4f453fd6a636dd03f9e1da52c87fe2e9c787eadf30f220abd29b"
+    },
+    "crash/11": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/11.wav",
+      "sha256": "744435fde1abd478f4c04e9b71f9ea85d4e09e7c9b0b413019aa623c263e155b"
+    },
+    "crash/12": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/12.wav",
+      "sha256": "02da93a27b2cf86a0648ad4b4b3a30bfe8bd070ecd7609345c178dbc2454fef9"
+    },
+    "crash/scrap": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/scrap.wav",
+      "sha256": "f3f370856b26faadc918f9ef0ef30604a8f7cf6ad898ccf1fe67cad413fcf767"
+    },
+    "crash/screech": {
+      "repo": "stuntrally",
+      "path": "data/sounds/crash/screech.wav",
+      "sha256": "20dcd5cf1ebd82c54df641336f7082ff5199ee26a44b9af4003526ca696d7cf9"
+    },
+    "engines/su-mid-1": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/su-mid-1.wav",
+      "sha256": "0911aed088f0db487af6348ae81c9b77ed7403b42454aeab009a2be27f38f249"
+    },
+    "engines/su-mid-2": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/su-mid-2.wav",
+      "sha256": "e24d78af7c5a05322bb1c51adedd552f462ef50a4e7a9fb95b4ef67eeb7ddc99"
+    },
+    "engines/su-mid-4": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/su-mid-4.wav",
+      "sha256": "1b67526eec3ce67e1840bb2dc73a240bf8cb4346115c7060d58110ca27801cd6"
+    },
+    "engines/su-mid-6": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/su-mid-6.wav",
+      "sha256": "01c8014a73d2a0a81fba6e718d4b109ee0c0f22afa04fdc3d677307908b0620c"
+    },
+    "engines/su-mid-8": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/su-mid-8.wav",
+      "sha256": "e9e2cc576dd4d820a706c42b273997df139a01bdfc75a7f84b5679e437e5dc73"
+    },
+    "fire/C": {
+      "repo": "esc50",
+      "path": "audio/2-117615-C-48.wav",
+      "sha256": "e5a9aeaddae0a2e5bc5fd757607654c2883836679baeff21d44a3d2cc32dd88e"
+    },
+    "fire/D": {
+      "repo": "esc50",
+      "path": "audio/2-117615-D-48.wav",
+      "sha256": "53e46153374aff6b0d291cddc20065d9421356aaea08cd6fdb930c7f55af523f"
+    },
+    "fire/E": {
+      "repo": "esc50",
+      "path": "audio/2-117615-E-48.wav",
+      "sha256": "bbc06aa38e2b5126fc5d1f7fa4ea4d92c6819080ef264935985af53f7b160db4"
+    },
+    "gear/1": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/gear_shift1.wav",
+      "sha256": "2268aa3cab414baf96cb17582106e623b36bbb4aa81d5a6351e3eafca1781552"
+    },
+    "gear/4a": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/gear_shift4a.wav",
+      "sha256": "93ddb5da26836cd9159a22f52730e593789cd3571579f0627ad33ba4cff7e56d"
+    },
+    "gear/4b": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/gear_shift4b.wav",
+      "sha256": "37239c9f6cfb6e7708e64a5196c43367142c400693f3fc704df7bd7a6d3bdcbe"
+    },
+    "glass/a": {
+      "repo": "esc50",
+      "path": "audio/2-173618-A-39.wav",
+      "sha256": "9170ecdc0903514ded47782447d6f0828d752ebc9765fa0cb257f869529dd830"
+    },
+    "glass/b": {
+      "repo": "esc50",
+      "path": "audio/3-203371-A-39.wav",
+      "sha256": "60a600ff3e1ac00b41c60b0e3979ee8b1b46ebfcbc370523389094e4fbda415b"
+    },
+    "glass/c": {
+      "repo": "esc50",
+      "path": "audio/3-203375-A-39.wav",
+      "sha256": "b6a987feb4855cf91f55498dcc04bee4fd0f8ed06290d451ce37a07fff230feb"
+    },
+    "jet": {
+      "repo": "esc50",
+      "path": "audio/5-215445-A-47.wav",
+      "sha256": "e906fe37233150c750c2025849bf5b9fd2eeb96b6f9f9abe9f3a2e40d2704e54"
+    },
+    "tyres": {
+      "repo": "bugged",
+      "path": "assets/tires_squal_loop.wav",
+      "sha256": "2b341cfa20987388fcca9fd91d8be5056cb6c6c54abc2a97846c2be5e5a4f604"
+    },
+    "wind": {
+      "repo": "bugged",
+      "path": "assets/wind woosh loop.ogg",
+      "sha256": "0cfdbd3f21ed449689a9024264edf267d0037a6495813a7010827672ec191dac"
+    }
+  }
+}

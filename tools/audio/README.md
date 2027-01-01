@@ -1,0 +1,51 @@
+# Sound and music
+
+Engine, tyres, wind, nitro and crashes come from openly licensed files by other authors.
+The race signals and the coastal music are synthesised here.
+[Sound credits](../../docs/SOUND_CREDITS.md) names every author and licence. The game,
+`task setup`, `task check` and CI never run these scripts. They use the committed files.
+
+## Regenerate
+
+Use Python 3 with NumPy and SciPy, and FFmpeg with libvorbis. The files were rendered with
+NumPy 2.5.3 and SciPy 1.18.1. Run from the repository root:
+
+```sh
+python3 tools/audio/prepare_samples.py /tmp/rush-sources game
+python3 tools/audio/make_signals.py game
+python3 tools/audio/make_music.py dusk game/tracks/pacific_coast/pacific_dusk.ogg
+```
+
+The first script downloads its sources from the fixed GitHub commits in `sources.json` and
+checks them.
+
+Accept only CC0 and CC BY sources with a named author. GPL, NC and ShareAlike files do not
+fit this project. Add each new file to `sources.json` and to the credits.
+
+## Where files belong
+
+| Kind | Format | Place |
+| --- | --- | --- |
+| Voice of the car: engine, exhaust, bangs, gears | WAV, mono, 16 bit | `game/vehicles/sounds/balanced/` |
+| Tyres, brakes, nitro, wind | WAV, mono, 16 bit | `game/vehicles/sounds/driving/` |
+| Contacts and crashes, numbered takes | WAV, mono, 16 bit | `game/vehicles/sounds/impacts/` |
+| Countdown, GO, finish | WAV, mono, 16 bit | `game/audio/` |
+| Music of a landscape | Ogg Vorbis, stereo | next to the track |
+
+This follows the Godot guides for [audio import][import] and [project organisation][org]:
+WAV for short effects because it is cheap to play, Ogg Vorbis for music because it is
+small, mono for effects, files next to their owner, names in snake_case and reverb on a
+bus instead of in the file.
+
+- Commit the `.import` file with each sound. It holds the loop setting. Loops need
+  `edit/loop_mode=2` for WAV and `loop=true` for Ogg Vorbis.
+- WAV files are packed as Quite OK Audio, the Godot default.
+- Engine loops off the throttle and the exhaust are stored at 22.05 kHz. They are dark.
+
+## Mix
+
+`Impacts` feeds `Effects`, `Music` and `Effects` feed `Master`. Impacts push the music
+down for a moment. A limiter holds the output at -1 dB. Aim for about -20 LUFS over a race.
+
+[import]: https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_audio_samples.html
+[org]: https://docs.godotengine.org/en/4.5/tutorials/best_practices/project_organization.html

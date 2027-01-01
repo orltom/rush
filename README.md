@@ -20,6 +20,8 @@ scripts/bootstrap task
 
 Run `.tools/task run` and press Enter to start a short race against five rivals. Watch for slower civilian traffic. After finishing, press Enter to race again. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro, use Space for the handbrake, and press R to restart.
 
+Press 1 and 2 to turn the music down and up, 3 and 4 for the effects, and N to mute the game. The bottom of the screen shows the current values.
+
 If you use direnv, run `direnv allow` to put the local tools on your path. See [code style and checks](docs/CODE_STYLE.md).
 
-See [Licensing](LICENSE.md) for the code and media terms.
+See [Licensing](LICENSE.md) for the code and media terms and [Sound credits](docs/SOUND_CREDITS.md) for the authors of the sounds.
