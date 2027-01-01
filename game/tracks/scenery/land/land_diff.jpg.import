@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://bq3hcvir2yv7h"
+path.s3tc="res://.godot/imported/land_diff.jpg-3c5f420cba2c1540f89bcb76d8ef004c.s3tc.ctexarray"
+path.etc2="res://.godot/imported/land_diff.jpg-3c5f420cba2c1540f89bcb76d8ef004c.etc2.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://tracks/scenery/land/land_diff.jpg"
+dest_files=["res://.godot/imported/land_diff.jpg-3c5f420cba2c1540f89bcb76d8ef004c.s3tc.ctexarray", "res://.godot/imported/land_diff.jpg-3c5f420cba2c1540f89bcb76d8ef004c.etc2.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=10

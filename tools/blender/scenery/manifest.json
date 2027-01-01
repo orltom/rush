@@ -1,0 +1,21 @@
+{
+  "blender": "5.2.6",
+  "sha256": {
+    "tracks/scenery/land/land_diff.jpg": "4651019bb83ddb47d88afcae0afdcf0eea12af4eb4a29e210cae4ba3b164fb45",
+    "tracks/scenery/land/land_normal.jpg": "061a3d77f715ad3213f2e44ee59797ab90f10a267cf450a398405ac712c857fb",
+    "tracks/scenery/plants/coast_color.webp": "a06ed4ff484ea65d359014b322157bae38059a32c121df0940d2065c5d2c80f6",
+    "tracks/scenery/plants/coast_normal.webp": "520ddc3c840b95bbcfd66bad456ed6817e235b9e4347a57c70490d92c64b40da",
+    "tracks/scenery/plants/scrub_color.webp": "22edaa1e1534faa80af2f44b446f700a81d222e8b99fb517b1dd60b5ac7ed96f",
+    "tracks/scenery/plants/scrub_normal.webp": "320d953f72ef98573b21b4a9104c60f9139cc70ccc427c01ee0dba943cb6e7c9",
+    "tracks/scenery/posters/posters.jpg": "a249159daeb2c4e868eaa82ea3db110bc1540b3c0723acfdc832da6dd176aeb6",
+    "tracks/scenery/rocks/dry.glb": "261987c26ee911e1bab66a16a14fa3a11f6b20eeaf11ad49cf25010702f72f58",
+    "tracks/scenery/town/coast.glb": "1dd43e3cd1129bf65ec0f53121dfe1b12d68faea3c2fdd701669086de7ef13c0",
+    "tracks/scenery/town/harbour.glb": "fe2a5b237a833fb147c9f5c664747d249e85584e39468cf2f9b51cdb3a4ef082",
+    "tracks/scenery/town/rest.glb": "c82d6aecc83c2645c2b79b9cee001609a69f40a95562fe79f28315dcaf728eff",
+    "tracks/scenery/town/street.glb": "d0ec6c1ec1cbffb3c1c48587656d9e4c931db92d6b6fbf8e282b35ba517e189b",
+    "tracks/scenery/town/town_arm.jpg": "c97f30128e0d30de248e8e68aacce0465c276da1770ac9a1e1a14526c0acdb66",
+    "tracks/scenery/town/town_diff.jpg": "e3c2afa5eed8f68d8f98ddf35094ce68cc6e461fc06de6f73a55827a8e99f1df",
+    "tracks/scenery/town/town_normal.jpg": "70eece3430eefddea4beef3137367f00ba1849b2d9994dea56fb9412fae3f611",
+    "ui/title.jpg": "14cd9cc99d518bfc04ef00e05d820a04f81d92fbee7627caf25226211f1b27c7"
+  }
+}
