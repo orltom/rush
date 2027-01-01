@@ -44,7 +44,9 @@ action and assertions stay visible.
 The [route scenarios](../game/tests/test_short_coast.gd) check track data,
 lane positions and road collision. The [driving scenarios](../game/tests/test_arcade_driving.gd)
 check steering, braking, nitro, recovery and reaching the finish. The [race field scenarios](../game/tests/test_race_field.gd) check seeded rivals,
-traffic, overtaking and car contact. These scenarios run headless with `task check`.
+traffic, overtaking and car contact. The [body motion scenarios](../game/tests/test_body_motion.gd)
+check suspension, drift and chase camera recovery. These scenarios run headless with
+`task check`.
 
 ## End-to-end tests
 

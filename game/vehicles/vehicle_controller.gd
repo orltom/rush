@@ -30,6 +30,8 @@ var yaw := 0.0
 var nitro_s := CAPACITY_S
 var boost := false
 var reset_s := 0.0
+var hit_mps := 0.0
+var hit_at := Vector2.ZERO
 
 
 func _init(vehicle: VehicleDefinition, course: TrackQuery) -> void:
@@ -86,6 +88,11 @@ func contact(other: VehicleController) -> void:
 	var direction := 1.0 if (x if side else z) >= 0.0 else -1.0
 	var relative := lateral_mps - other.lateral_mps if side else speed_mps - other.speed_mps
 	var closing := maxf(0.0, relative * direction)
+	var point := Vector2(direction * HALF_WIDTH_M, z * 0.5)
+	if not side:
+		point = Vector2(x * 0.5, direction * LENGTH_M * 0.5)
+	_report_hit(closing, point)
+	other._report_hit(closing, -point)
 	var share := other.profile.mass_kg / (profile.mass_kg + other.profile.mass_kg)
 	if side:
 		var depth := direction * (width - absf(x))
@@ -144,6 +151,7 @@ func _check_road_edge(delta: float) -> void:
 	if absf(next_offset) <= edge:
 		return
 	var hit := absf(lateral_mps)
+	_report_hit(hit, Vector2(signf(offset_m) * HALF_WIDTH_M, 0.0))
 	if hit >= IMPACT_MPS:
 		reset_s = RESET_S
 		_stop()
@@ -211,3 +219,9 @@ func _stop() -> void:
 	drift_amount = 0.0
 	yaw = 0.0
 	boost = false
+
+
+func _report_hit(strength_mps: float, point: Vector2) -> void:
+	if strength_mps > hit_mps:
+		hit_mps = strength_mps
+		hit_at = point
