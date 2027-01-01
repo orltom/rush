@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -15,12 +16,36 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Check whether the pull request only changes documentation
+        id: changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # Keep the verify check green for docs-only changes. Run the full
+          # check if the API fails or might have truncated the list of files.
+          if gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100" |
+              jq -e '
+                def documentation: startswith("docs/") or (ascii_downcase | endswith(".md"));
+                add | length > 0 and length < 3000 and all(.[];
+                  (.filename | documentation) and ((.previous_filename // .filename) | documentation)
+                )
+              ' >/dev/null; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+            echo "Documentation-only changes. Skipping the game checks."
+          fi
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        if: steps.changes.outputs.docs_only != 'true'
         with:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: steps.changes.outputs.docs_only != 'true'
         with:
           python-version: '3.14.10'
       - run: scripts/bootstrap task
+        if: steps.changes.outputs.docs_only != 'true'
       - run: .tools/task setup
+        if: steps.changes.outputs.docs_only != 'true'
       - run: .tools/task check
+        if: steps.changes.outputs.docs_only != 'true'
