@@ -1,5 +1,8 @@
 version: '3'
 
+vars:
+  CHECK_HOME: '{{if eq OS "linux"}}{{.ROOT_DIR}}/.tools{{else}}{{.HOME}}{{end}}'
+
 tasks:
   setup:
     desc: Install the pinned development tools
@@ -20,8 +23,8 @@ tasks:
     sources:
       - scripts/requirements.txt
     generates:
-      - .venv/bin/gdformat
-      - .venv/bin/gdlint
+      - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat
+      - HOME="{{.CHECK_HOME}}" .venv/bin/gdlint
     cmds:
       - python3 -m venv .venv
       - .venv/bin/python -m pip install -r scripts/requirements.txt
@@ -37,13 +40,16 @@ tasks:
     desc: Format GDScript files
     deps: [python-tools]
     cmds:
-      - .venv/bin/gdformat game/
+      - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat game/
 
   check:
-    desc: Check GDScript, GitHub Actions and Godot import
+    desc: Check GDScript, GitHub Actions, Godot import and the test route
     deps: [setup]
     cmds:
-      - .venv/bin/gdformat --check game/
-      - .venv/bin/gdlint game/
+      - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat --check game/
+      - HOME="{{.CHECK_HOME}}" .venv/bin/gdlint game/
       - .tools/actionlint
       - scripts/check-import
+      - >-
+        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
+        .tools/godot --headless --path game --script res://tests/test_short_coast.gd
