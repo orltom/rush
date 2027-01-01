@@ -1,20 +1,18 @@
 class_name RaceScreen
 extends Node3D
 
-const RIVAL_COLOURS := [
-	Color("#2468d1"), Color("#d39f38"), Color("#d9dedc"), Color("#519779"), Color("#7251a6")
-]
-
 var race: RaceDirector
 var sound: RaceAudio
-var _road_models: Dictionary[VehicleController, Node3D] = {}
-var _springs: Dictionary[VehicleController, Suspension] = {}
+## The cars on offer, and the one the player has picked.
+var cars: Array[VehicleDefinition] = VehicleCatalog.new().all()
+var selected := 0
+var rivals: Array[CarView] = []
+var civilians: Array[CarView] = []
 var _chase := ChaseMotion.new()
 
 @onready var _base_fov: float = $ChaseCamera.fov
 
-@onready var _car: Node3D = $Car
-@onready var _car_template: Node3D = $Rival
+@onready var _car: CarView = $Car
 @onready var _camera: Camera3D = $ChaseCamera
 @onready var _readout: Label = $HUD/Readout
 @onready var _overlay: PanelContainer = $HUD/Overlay
@@ -25,24 +23,40 @@ var _chase := ChaseMotion.new()
 func _ready() -> void:
 	KeyboardInput.bind_keys()
 	_action.pressed.connect(_start_race)
-	_add_wheels(_car)
-	_add_wheels(_car_template)
-	_car_template.hide()
 	_camera.make_current()
+	_camera.doppler_tracking = Camera3D.DOPPLER_TRACKING_PHYSICS_STEP
 	_action.grab_focus()
 	sound = RaceAudio.new()
 	add_child(sound)
 	sound.play_music($ShortCoast.track.definition.music)
 	_show_sound()
+	_choose(0)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if sound.mix.handle(event):
 		_show_sound()
+	elif _overlay.visible and event.is_action_pressed("left"):
+		_choose(-1)
+	elif _overlay.visible and event.is_action_pressed("right"):
+		_choose(1)
 
 
 func _show_sound() -> void:
 	$HUD/Sound.text = sound.mix.summary()
+
+
+## Pick another car while the menu is open. It is shown on the road at once.
+func _choose(step: int) -> void:
+	selected = posmod(selected + step, cars.size())
+	var car := cars[selected]
+	$HUD/Overlay/Content/Preview.texture = car.preview
+	$HUD/Overlay/Content/CarName.text = "<  %s  >" % car.display_name
+	$HUD/Overlay/Content/Facts.text = (
+		"Power %d kW   Mass %d kg   Grip %.2f"
+		% [roundi(car.power_w / 1000.0), roundi(car.mass_kg), car.grip]
+	)
+	_car.wear(car)
 
 
 func _physics_process(delta: float) -> void:
@@ -70,25 +84,34 @@ func _physics_process(delta: float) -> void:
 
 
 func _start_race() -> void:
-	race = RaceDirector.new($ShortCoast.track, VehicleDefinition.new())
+	# The rivals take turns through the cars, starting with the one after the player's.
+	var offer: Array[VehicleDefinition] = []
+	for step in range(1, cars.size() + 1):
+		offer.append(cars[(selected + step) % cars.size()])
+	race = RaceDirector.new($ShortCoast.track, cars[selected], offer)
 	_chase = ChaseMotion.new()
 	sound.start(race)
-	_build_road_models()
+	_line_up()
 	_overlay.hide()
 	_present(get_physics_process_delta_time())
 
 
 func _present(delta: float) -> void:
 	var player := race.player.vehicle
-	var road_pose := race.road.pose(player.distance_m, player.offset_m)
-	_pose_car(_car, player, road_pose, delta)
-	for car in _road_models:
-		var model := _road_models[car]
-		model.visible = car.distance_m < race.road.length_m
-		_pose_car(model, car, race.road.pose(car.distance_m, car.offset_m), delta)
 	$ShortCoast.look.update_view(race.time_s)
+	var lighting: Dictionary = $ShortCoast.look.car_lighting()
+	_show_car(_car, player, lighting, delta)
+	for index in range(rivals.size()):
+		var car := race.entrants[index].vehicle
+		_show_car(rivals[index], car, lighting, delta)
+		if race.phase == RaceDirector.Phase.RACING:
+			rivals[index].engine.follow(delta, car)
+		else:
+			rivals[index].engine.rest(delta)
+	for index in range(civilians.size()):
+		_show_car(civilians[index], race.traffic.cars[index], lighting, delta)
 	_chase.advance(delta, player, race.phase == RaceDirector.Phase.FINISHED)
-	_chase.apply(_camera, road_pose, _base_fov)
+	_chase.apply(_camera, race.road.pose(player.distance_m, player.offset_m), _base_fov)
 	if race.phase == RaceDirector.Phase.COUNTDOWN:
 		_readout.text = "Starting in %d" % ceili(race.countdown_s)
 		return
@@ -106,56 +129,33 @@ func _present(delta: float) -> void:
 	)
 
 
-func _build_road_models() -> void:
-	for model in _road_models.values():
-		model.queue_free()
-	_road_models.clear()
-	_springs.clear()
-	_springs[race.player.vehicle] = Suspension.new()
-	for index in range(RaceDirector.RIVAL_COUNT):
-		_add_road_model(race.entrants[index].vehicle, RIVAL_COLOURS[index])
-	for car in race.traffic.cars:
-		_add_road_model(car, Color("#565f64"))
-
-
-func _add_road_model(car: VehicleController, paint: Color) -> void:
-	var model := _car_template.duplicate() as Node3D
-	var material := StandardMaterial3D.new()
-	material.albedo_color = paint
-	var body := model.get_node("Body") as MeshInstance3D
-	body.material_override = material
-	add_child(model)
-	model.show()
-	_road_models[car] = model
-	_springs[car] = Suspension.new()
-
-
-func _pose_car(model: Node3D, car: VehicleController, road_pose: Transform3D, delta: float) -> void:
-	var spring := _springs[car]
-	spring.advance(delta, car, race.road.curvature(car.distance_m))
+func _show_car(view: CarView, car: VehicleController, lighting: Dictionary, delta: float) -> void:
+	view.visible = view == _car or car.distance_m < race.road.length_m
+	view.follow(delta, car, race.road, lighting)
 	if car.hit_mps > 0.0:
-		sound.hit(car, race.road, road_pose.origin)
-		spring.hit(car.hit_mps, car.hit_at, car.yaw)
+		sound.hit(car, race.road, view.position)
 		car.hit_mps = 0.0
-	model.transform = road_pose.rotated_local(Vector3.UP, -car.yaw) * spring.body()
-	spring.set_wheels(model, -car.steer * car.profile.steer_limit)
 
 
-func _add_wheels(model: Node3D) -> void:
-	var tyre := CylinderMesh.new()
-	tyre.top_radius = Suspension.RADIUS
-	tyre.bottom_radius = Suspension.RADIUS
-	tyre.height = 0.22
-	tyre.radial_segments = 16
-	var rubber := StandardMaterial3D.new()
-	rubber.albedo_color = Color("#20242b")
-	tyre.material = rubber
-	for wheel_name in Suspension.NAMES:
-		var hub := Node3D.new()
-		hub.name = wheel_name
-		var wheel := MeshInstance3D.new()
-		wheel.mesh = tyre
-		wheel.rotation_degrees.z = 90.0
-		hub.add_child(wheel)
-		model.add_child(hub)
-	Suspension.new().set_wheels(model, 0.0)
+## The views stay for the next race. A rival only changes its car and paint.
+func _line_up() -> void:
+	while rivals.size() < RaceDirector.RIVAL_COUNT:
+		rivals.append(_add_view())
+	var worn: Array[VehicleDefinition] = [cars[selected]]
+	for index in range(rivals.size()):
+		var definition := race.entrants[index].vehicle.profile
+		rivals[index].wear(
+			definition, CarBodies.livery(index, definition.paint, worn.has(definition))
+		)
+		rivals[index].give_engine(definition)
+		worn.append(definition)
+	while civilians.size() < race.traffic.cars.size():
+		var view := _add_view()
+		view.wear_everyday(civilians.size())
+		civilians.append(view)
+
+
+func _add_view() -> CarView:
+	var view := CarView.new()
+	add_child(view)
+	return view

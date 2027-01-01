@@ -19,8 +19,8 @@ func _seeded_field_and_traffic() -> void:
 	# Given two races on the same course with the same seed.
 	var road := TrackQuery.new(TRACK)
 	var profile := VehicleDefinition.new()
-	var first := RaceDirector.new(road, profile, 123)
-	var second := RaceDirector.new(road, profile, 123)
+	var first := RaceDirector.new(road, profile, [profile], 123)
+	var second := RaceDirector.new(road, profile, [profile], 123)
 	_expect(first.entrants.size() == 6, "Six cars are entered")
 	_expect(first.rank(first.player) == 6, "The player starts last")
 	var before: Array[float] = []
@@ -78,7 +78,7 @@ func _pass_a_slower_car() -> void:
 func _contact_with_traffic() -> void:
 	# Given a player car approaching a civilian car in its lane.
 	var road := TrackQuery.new(TRACK)
-	var race := RaceDirector.new(road, VehicleDefinition.new(), 123)
+	var race := RaceDirector.new(road, VehicleDefinition.new(), [VehicleDefinition.new()], 123)
 	var civilian := race.traffic.cars[0]
 	var player := race.player.vehicle
 	player.offset_m = civilian.offset_m

@@ -100,6 +100,51 @@
       "path": "data/sounds/engines/su-mid-8.wav",
       "sha256": "e9e2cc576dd4d820a706c42b273997df139a01bdfc75a7f84b5679e437e5dc73"
     },
+    "engines/tsp-1": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/tsp-1.wav",
+      "sha256": "50795f4db2c3ddd9ce3883436018e8fdb193e0251ff637f29a60bdfc15e1316a"
+    },
+    "engines/tsp-2": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/tsp-2.wav",
+      "sha256": "9fbc4e2e33075a5e6c5c5fec664a88cbea0a958ff902e676fba2ba3ffe4a4e74"
+    },
+    "engines/tsp-4": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/tsp-4.wav",
+      "sha256": "d9234f0740f13214b3c98be49f471a0d316369fed29b6cf41c16f9f12fbedbf1"
+    },
+    "engines/tsp-6": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/tsp-6.wav",
+      "sha256": "81ad637d95868f7d4e24edc4ac55635689870deea26e55d8b88fe22f28b23bee"
+    },
+    "engines/tsp-8": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/tsp-8.wav",
+      "sha256": "b7859c8954c7d26c5e331c0724c1f6260321fedba4d23e2a5417c3dd854fad47"
+    },
+    "engines/v8f-1": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/v8f-1.wav",
+      "sha256": "6de6b5e55a7cf3d05319a00fc1259185fd3ad49303e2c7f804510e42587f49f5"
+    },
+    "engines/v8f-2": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/v8f-2.wav",
+      "sha256": "56481ce622d596f0d58d8e5c112d3ea3cbb5e7b9ad8118a2108d60f676342bce"
+    },
+    "engines/v8f-4": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/v8f-4.wav",
+      "sha256": "36fb269dea037554db5e37cb7affb511b476656d5f5656d19b09a3f2eb6f48a4"
+    },
+    "engines/v8f-6": {
+      "repo": "stuntrally",
+      "path": "data/sounds/engines/v8f-6.wav",
+      "sha256": "5874ae652bdfb31d0f920184490b17888d16f2ddf4abcdbb3892704b9eb186fc"
+    },
     "fire/C": {
       "repo": "esc50",
       "path": "audio/2-117615-C-48.wav",

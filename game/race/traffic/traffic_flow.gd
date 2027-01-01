@@ -15,7 +15,9 @@ var _lane: Dictionary[VehicleController, float] = {}
 var _cruise: Dictionary[VehicleController, float] = {}
 
 
-func _init(road: TrackQuery, profile: VehicleDefinition, seed_value: int) -> void:
+func _init(road: TrackQuery, seed_value: int) -> void:
+	# Everyday cars differ in the picture only. They all drive alike.
+	var profile := VehicleDefinition.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value * 7919 + 17
 	var free_lane := rng.randi_range(0, road.lanes.size() - 1)

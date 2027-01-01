@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_definition.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/definitions/power_sound.tres" id="2"]
+[ext_resource type="PackedScene" path="res://vehicles/models/power.glb" id="3"]
+[ext_resource type="Texture2D" path="res://vehicles/models/power.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("3")
+preview = ExtResource("4")
+id = &"power"
+display_name = "Power"
+paint = Color(0.11372549, 0.22745098, 0.419607843, 1)
+body = &"muscle"
+mass_kg = 1590.0
+power_w = 400000.0
+launch_n = 17380.0
+brake_n = 15900.0
+grip = 1.12
+response_s = 0.24
+steer_limit = 0.22
+tail_slide = 1.25
+ride_stiffness = 0.8
+sound = ExtResource("2")

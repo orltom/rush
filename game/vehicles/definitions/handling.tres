@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_definition.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/definitions/handling_sound.tres" id="2"]
+[ext_resource type="PackedScene" path="res://vehicles/models/handling.glb" id="3"]
+[ext_resource type="Texture2D" path="res://vehicles/models/handling.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("3")
+preview = ExtResource("4")
+id = &"handling"
+display_name = "Handling"
+paint = Color(0.705882353, 0.729411765, 0.760784314, 1)
+body = &"wedge"
+mass_kg = 1300.0
+power_w = 245000.0
+launch_n = 11440.0
+brake_n = 16250.0
+grip = 1.4
+response_s = 0.15
+steer_limit = 0.24
+tail_slide = 0.8
+ride_stiffness = 1.35
+sound = ExtResource("2")

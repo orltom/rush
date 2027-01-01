@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="VehicleSound" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_sound.gd" id="1"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_1_on.wav" id="2"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_2_on.wav" id="3"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_3_on.wav" id="4"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_4_on.wav" id="5"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_1_off.wav" id="6"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_2_off.wav" id="7"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_3_off.wav" id="8"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/engine_4_off.wav" id="9"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/shift_up.wav" id="10"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/shift_down.wav" id="11"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/exhaust.wav" id="12"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/pop_1.wav" id="13"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/pop_2.wav" id="14"]
+[ext_resource type="AudioStream" path="res://vehicles/sounds/power/pop_3.wav" id="15"]
+
+[resource]
+script = ExtResource("1")
+on_load = Array[AudioStream]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
+off_load = Array[AudioStream]([ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+loop_rpm = PackedFloat32Array(1000, 2000, 4000, 6000)
+idle_rpm = 750.0
+redline_rpm = 6300.0
+gear_tops_mps = PackedFloat32Array(22, 38, 56, 78, 115)
+shift_s = 0.18
+shift_up = ExtResource("10")
+shift_down = ExtResource("11")
+exhaust = ExtResource("12")
+pops = Array[AudioStream]([ExtResource("13"), ExtResource("14"), ExtResource("15")])
+engine_gain = 1.0
+exhaust_gain = 1.35
+pop_gain = 1.3
+tyre_gain = 0.9

@@ -17,6 +17,7 @@ var _lamps: Node3D
 var _sailboat: MeshInstance3D
 var _gulls: Node3D
 var _paving: ShaderMaterial
+var _tunnel_lighting := {}
 
 @onready var environment: Environment = $World.environment
 @onready var sky: ShaderMaterial = environment.sky.sky_material
@@ -36,6 +37,11 @@ func build(road: TrackQuery, paving: ShaderMaterial) -> void:
 	var tunnel := Tunnel.new()
 	add_child(tunnel)
 	tunnel.build(road, paving)
+	_tunnel_lighting = {
+		"tunnel": Vector2(road.definition.tunnel),
+		# Spacing along the road, height and lateral position of each row of lamps.
+		"tunnel_lamps": Vector3(8.0, road.definition.ceiling_m - 1.76, road.half_width_m * 0.645),
+	}
 	_lamps = StreetLamps.new()
 	add_child(_lamps)
 	_lamps.build(road, road.pose)
@@ -62,6 +68,21 @@ func update_view(seconds: float) -> void:
 		return
 	dusk = next_dusk
 	_show_dusk()
+
+
+## The light around a car, so its paint can mirror the sun and the lamps it passes.
+func car_lighting() -> Dictionary:
+	var lighting := {
+		"dusk": dusk,
+		"sun_direction": sun.basis.z,
+		"street_lamps": Vector3(_lamps.PITCH_M, _lamps.HEIGHT_M, _lamps.head_lateral),
+		"street_span": _lamps.span,
+		"street_strike": Vector2(_lamps.FIRST_STRIKE_S, _lamps.STRIKE_STEP_S),
+		"portal_gap": float(_lamps.PORTAL_GAP_M),
+		"lamp_clock": _lamps.clock,
+	}
+	lighting.merge(_tunnel_lighting)
+	return lighting
 
 
 func _show_dusk() -> void:

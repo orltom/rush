@@ -14,7 +14,7 @@ No author endorses this game. The sounds come without warranty.
 
 | Used for | Sound | Author | Source |
 | --- | --- | --- | --- |
-| Engine and exhaust | Engine series `su-mid`, recorded in Engine Simulator | CryHam | [Stunt Rally 3](https://github.com/stuntrally/stuntrally3/blob/8d5b2fa95b050af3e59f0ba7076fbad978450605/data/sounds/_sounds.txt) |
+| Engines and exhausts | Engine series `su-mid`, `v8f` and `tsp`, recorded in Engine Simulator | CryHam | [Stunt Rally 3](https://github.com/stuntrally/stuntrally3/blob/8d5b2fa95b050af3e59f0ba7076fbad978450605/data/sounds/_sounds.txt) |
 | Contacts, crashes, gear changes and the start of nitro | metal medium hit, metal hits medium 1, metal hits light 1, metal thump, big metal side impact 1 and 2, metal crash 1, metal roll cage hits heavy 1, metal screech and scraping | Halleck, edited by CryHam | [Stunt Rally 3 crash credits](https://github.com/stuntrally/stuntrally3/blob/8d5b2fa95b050af3e59f0ba7076fbad978450605/data/sounds/_crash.txt), [Freesound](https://freesound.org/people/Halleck/) sounds 121668, 121665, 121664, 121685, 121621, 121622, 121655, 121669, 121677 |
 
 ## CC BY 3.0
