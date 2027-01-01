@@ -4,7 +4,7 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE.md)
 [![Media and docs license: CC BY 4.0](https://img.shields.io/badge/media%20%26%20docs-CC%20BY%204.0-lightgrey)](LICENSE.md)
 
-Pacific Rush is a Godot arcade racer from a three-day hobby experiment. Could I build a playable game with two cloud AI coding agents in parallel, coordinating their work from my phone and stepping in only when needed?
+Pacific Rush is a Godot arcade racer I built through 100% vibe coding in a three-day hobby experiment. Could I get two cloud AI coding agents to build a playable game in parallel while I coordinated their work from my phone?
 
 Pick one of three sports cars and race five rivals through Pacific Highway, Alpine Pass or Red Canyon.
 
@@ -20,7 +20,7 @@ I had no game development experience. I used Claude Code on the web and Codex Cl
 
 Before coding, I prepared [ADRs](docs/adr/) (short records of technical decisions), [design principles](docs/principles/) (rules for how the game should play, look and be built), an [architecture overview](docs/ARCHITECTURE.md), and [work packages](../../issues) with clear goals and checks. Would that preparation help the agents make good decisions on their own, or get in their way?
 
-I used Given/When/Then tests to check the race flow. The [experiment notes](docs/EXPERIMENT.md) describe what we tried.
+The agents did all the coding. During implementation, I focused on three things: checking the race flow with Given/When/Then integration tests, reviewing the code, and playing the game myself. The [experiment notes](docs/EXPERIMENT.md) describe what we tried.
 
 ### What I learned
 
