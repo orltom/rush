@@ -48,8 +48,9 @@ headless with `task check`.
 
 ## End-to-end tests
 
-The [short race replay](https://github.com/orltom/rush/issues/5) will send
-input through the same actions as the player and verify the result and retry.
+The [short race replay](../game/tests/test_short_race.gd) sends key events
+through the same input path as the player. It checks the start menu, countdown,
+finish result and retry. It runs headless with `task check`.
 The [release package checks](https://github.com/orltom/rush/issues/14) will
 run an automated replay from the unpacked build.
 
