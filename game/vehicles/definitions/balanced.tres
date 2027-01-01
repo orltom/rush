@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_definition.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/definitions/balanced_sound.tres" id="2"]
+[ext_resource type="PackedScene" path="res://vehicles/models/balanced_gt.glb" id="3"]
+[ext_resource type="Texture2D" path="res://vehicles/models/balanced.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+preview = ExtResource("4")
+model = ExtResource("3")
+id = &"balanced"
+display_name = "Balanced"
+paint = Color(0.670588235, 0.0823529412, 0.109803922, 1)
+body = &"coupe"
+mass_kg = 1440.0
+power_w = 306000.0
+launch_n = 13750.0
+brake_n = 16400.0
+grip = 1.24
+response_s = 0.19
+steer_limit = 0.23
+sound = ExtResource("2")
