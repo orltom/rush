@@ -13,8 +13,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import kit  # noqa: E402
 from solid import RUBBLE, Solid, grey  # noqa: E402
 
-CENTRED = ("gate_", "crane", "lantern", "goods_", "lighthouse", "boat_", "bollard", "planter_",
-           "table", "mast", "billboard", "canopy", "truck_", "stop_sign", "chevron")
+CENTRED = ("gate_", "crane", "lantern", "goods_", "lighthouse", "boat_", "water_tower", "bollard", "planter_",
+           "table", "mast", "billboard", "canopy", "truck_", "stop_sign", "chevron", "cactus_", "tent_", "campfire", "vulture")
 
 
 def piece(name, coarse):

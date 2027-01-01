@@ -1,7 +1,9 @@
 # Sound and music
 
 Engines, tyres, wind, nitro and crashes come from openly licensed files by other authors.
-The race signals and the coastal music are synthesised here.
+The race signals, the music of Pacific Highway and the wind of the snowstorm are
+synthesised here. The pieces for the other tracks are played with recorded instruments
+from open libraries.
 [Sound credits](../../docs/SOUND_CREDITS.md) names every author and licence. The game,
 `task setup`, `task check` and CI never run these scripts. They use the committed files.
 
@@ -14,10 +16,14 @@ NumPy 2.5.3 and SciPy 1.18.1. Run from the repository root:
 python3 tools/audio/prepare_samples.py /tmp/rush-sources game
 python3 tools/audio/make_signals.py game
 python3 tools/audio/make_music.py dusk game/tracks/pacific_coast/pacific_dusk.ogg
+python3 tools/audio/make_alpine.py game/tracks/alpine_pass/alpine_morning.ogg
+python3 tools/audio/make_wind.py game/tracks/scenery/storm_wind.ogg
+python3 tools/audio/make_canyon.py game/tracks/red_canyon/canyon_heat.ogg
 ```
 
 The first script downloads its sources from the fixed GitHub commits in `sources.json` and
-checks them.
+checks them. `instruments.json` does the same for the instruments of the music. They are
+fetched when a piece is rendered.
 
 Accept only CC0 and CC BY sources with a named author. GPL, NC and ShareAlike files do not
 fit this project. Add each new file to `sources.json` and to the credits.

@@ -7,6 +7,7 @@ const SOURCES: Array[String] = [
 	"res://tracks/pacific_coast/pacific_coast.tres",
 	"res://tracks/pacific_coast/pacific_highway.tres",
 	"res://tracks/alpine_pass/alpine_pass.tres",
+	"res://tracks/red_canyon/red_canyon.tres",
 ]
 
 var _tracks: Dictionary[StringName, TrackDefinition] = {}

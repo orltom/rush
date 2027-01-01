@@ -11,6 +11,14 @@ import bpy
 
 # File, object, name in the game, triangles.
 ROCKS = {
+    "moss": [
+        ("rock_moss_set_01", "rock_moss_set_01_rock01", "Boulder0", 900),
+        ("rock_moss_set_01", "rock_moss_set_01_rock02", "Boulder1", 900),
+        ("rock_moss_set_01", "rock_moss_set_01_rock04", "Boulder2", 900),
+        ("rock_moss_set_01", "rock_moss_set_01_rock06", "Boulder3", 900),
+        ("rock_face_01", "rock_face_01", "Crag0", 3200),
+        ("rock_face_02", "rock_face_02", "Crag1", 3200),
+    ],
     "dry": [
         ("boulder_01", "boulder_01_LOD0", "Boulder0", 900),
         ("namaqualand_boulder_02", "namaqualand_boulder_02_LOD0", "Boulder1", 900),
