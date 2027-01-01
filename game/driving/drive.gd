@@ -7,6 +7,10 @@ const RIVAL_COLOURS := [
 
 var race: RaceDirector
 var _road_models: Dictionary[VehicleController, Node3D] = {}
+var _springs: Dictionary[VehicleController, Suspension] = {}
+var _chase := ChaseMotion.new()
+
+@onready var _base_fov: float = $ChaseCamera.fov
 
 @onready var _car: Node3D = $Car
 @onready var _car_template: Node3D = $Rival
@@ -20,6 +24,8 @@ var _road_models: Dictionary[VehicleController, Node3D] = {}
 func _ready() -> void:
 	KeyboardInput.bind_keys()
 	_action.pressed.connect(_start_race)
+	_add_wheels(_car)
+	_add_wheels(_car_template)
 	_car_template.hide()
 	_camera.make_current()
 	_action.grab_focus()
@@ -31,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("restart"):
 		_start_race()
 	race.advance(delta, KeyboardInput.read())
-	_present()
+	_present(delta)
 	if race.phase == RaceDirector.Phase.FINISHED and not _overlay.visible:
 		_headline.text = (
 			"Race result\nRank %d / %d\nTime %.2f s"
@@ -48,23 +54,22 @@ func _physics_process(delta: float) -> void:
 
 func _start_race() -> void:
 	race = RaceDirector.new($ShortCoast.track, VehicleDefinition.new())
+	_chase = ChaseMotion.new()
 	_build_road_models()
 	_overlay.hide()
-	_present()
+	_present(get_physics_process_delta_time())
 
 
-func _present() -> void:
+func _present(delta: float) -> void:
 	var player := race.player.vehicle
-	_car.transform = race.road.pose(player.distance_m, player.offset_m)
-	var road_pose := _car.transform
-	_car.rotate_object_local(Vector3.UP, -player.yaw)
+	var road_pose := race.road.pose(player.distance_m, player.offset_m)
+	_pose_car(_car, player, road_pose, delta)
 	for car in _road_models:
 		var model := _road_models[car]
 		model.visible = car.distance_m < race.road.length_m
-		model.transform = race.road.pose(car.distance_m, car.offset_m)
-		model.rotate_object_local(Vector3.UP, -car.yaw)
-	var camera_position := road_pose * Vector3(0, 4.8, 9.5)
-	_camera.look_at_from_position(camera_position, road_pose * Vector3(0, 0.9, -9.0))
+		_pose_car(model, car, race.road.pose(car.distance_m, car.offset_m), delta)
+	_chase.advance(delta, player, race.phase == RaceDirector.Phase.FINISHED)
+	_chase.apply(_camera, road_pose, _base_fov)
 	if race.phase == RaceDirector.Phase.COUNTDOWN:
 		_readout.text = "Starting in %d" % ceili(race.countdown_s)
 		return
@@ -86,6 +91,8 @@ func _build_road_models() -> void:
 	for model in _road_models.values():
 		model.queue_free()
 	_road_models.clear()
+	_springs.clear()
+	_springs[race.player.vehicle] = Suspension.new()
 	for index in range(RaceDirector.RIVAL_COUNT):
 		_add_road_model(race.entrants[index].vehicle, RIVAL_COLOURS[index])
 	for car in race.traffic.cars:
@@ -101,3 +108,34 @@ func _add_road_model(car: VehicleController, paint: Color) -> void:
 	add_child(model)
 	model.show()
 	_road_models[car] = model
+	_springs[car] = Suspension.new()
+
+
+func _pose_car(model: Node3D, car: VehicleController, road_pose: Transform3D, delta: float) -> void:
+	var spring := _springs[car]
+	spring.advance(delta, car, race.road.curvature(car.distance_m))
+	if car.hit_mps > 0.0:
+		spring.hit(car.hit_mps, car.hit_at, car.yaw)
+		car.hit_mps = 0.0
+	model.transform = road_pose.rotated_local(Vector3.UP, -car.yaw) * spring.body()
+	spring.set_wheels(model, -car.steer * car.profile.steer_limit)
+
+
+func _add_wheels(model: Node3D) -> void:
+	var tyre := CylinderMesh.new()
+	tyre.top_radius = Suspension.RADIUS
+	tyre.bottom_radius = Suspension.RADIUS
+	tyre.height = 0.22
+	tyre.radial_segments = 16
+	var rubber := StandardMaterial3D.new()
+	rubber.albedo_color = Color("#20242b")
+	tyre.material = rubber
+	for wheel_name in Suspension.NAMES:
+		var hub := Node3D.new()
+		hub.name = wheel_name
+		var wheel := MeshInstance3D.new()
+		wheel.mesh = tyre
+		wheel.rotation_degrees.z = 90.0
+		hub.add_child(wheel)
+		model.add_child(hub)
+	Suspension.new().set_wheels(model, 0.0)
