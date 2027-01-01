@@ -12,3 +12,16 @@ Godot will run the game, including input, simulation, rendering, audio and menus
 | Local profile | Save settings and best times on the device. Use safe defaults if the save cannot be read. |
 
 Start with one short course and one car. Add cars and tracks through the catalogs as their issues are reached.
+
+## Driving the short course
+
+The [driving scene](../game/main.tscn) reads keyboard input and sends a
+`DrivingCommand` to the `VehicleController` once per physics step. The car
+profile sets acceleration, braking, grip and steering response.
+
+The controller measures progress along the road and offset from its centre.
+`TrackQuery` converts that position into a 3D pose. The road mesh and its
+collision use the same track data. The controller handles road-edge impacts
+in track coordinates. A hard hit stops the car for one second, then resets it
+in a lane at the same point along the road. The camera and HUD read the
+controller state to show motion, speed, nitro and recovery.
