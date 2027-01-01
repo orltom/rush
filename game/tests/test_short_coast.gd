@@ -1,7 +1,7 @@
 extends SceneTree
 
 const TRACK := preload("res://tracks/short_coast.tres")
-const ROUTE := preload("res://main.tscn")
+const ROUTE := preload("res://tracks/short_coast.tscn")
 
 var _failed := false
 
