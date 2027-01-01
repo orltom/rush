@@ -1,0 +1,36 @@
+{
+  "blender": "4.5.9 LTS",
+  "wheel": "bpy-4.5.9-cp311-cp311-manylinux_2_28_x86_64.whl",
+  "wheel_sha256": "0bca32fe0658388f5ef669631220d7147fc2544bb0103a0042603519552b6b6a",
+  "balanced_gt.glb": {
+    "triangles": 11902,
+    "vertices": 6506,
+    "surfaces": 22
+  },
+  "power.glb": {
+    "triangles": 9880,
+    "vertices": 5515,
+    "surfaces": 23
+  },
+  "handling.glb": {
+    "triangles": 9108,
+    "vertices": 5115,
+    "surfaces": 27
+  },
+  "registration.glb": {
+    "triangles": 3190,
+    "vertices": 5536,
+    "surfaces": 9
+  },
+  "sha256": {
+    "balanced_gt.glb": "fff2312b9fc9a4ed317b7c387d99694607c9e71653953f957599b7e0354f43fa",
+    "power.glb": "5e9a743fe4cd9e93bcf4e1674fd3987004a78170489d457964969bdc61e1d17e",
+    "handling.glb": "8bb0eb8173bb2f0240027aebd90a165798bf00f13733790a0694d1fffc197ac7",
+    "registration.glb": "fac7133e8a195e462696cbf43185dff424cca3c5d33130bdef4b2667c2800cbb",
+    "balanced.png": "54064096ab08307dd4dfa38e3fc48a4266c1d189d3726a1b2a89cbcfd9f83f5d",
+    "power.png": "c3f4f8e60b6738b449a8da08589e4c30e067555a11a624e283fdd5eba3684f4f",
+    "handling.png": "eb958634fe038d38c106b110cc0806a28702f9bf5e3746d54c18da18cd527e77",
+    "grille_orm.png": "b535fdd192ba416cc300e6a81e0527fd47cfa91d195342119e0618a89e517d9c",
+    "grille_normal.png": "24b9d4cb4a6c68b6efa106616167249747c17951396d2dbd64ce2c0dd7854012"
+  }
+}

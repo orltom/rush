@@ -127,6 +127,9 @@ func set_wheels(car: Node3D, steer_angle: float) -> void:
 		hub.y += maxf(0.0, (pose * hub).y - hub.y - DROOP_M)
 		var turn := Basis(Vector3.UP, steer_angle if front else 0.0)
 		wheel.transform = back * Transform3D(turn, hub)
+	var shadow := car.get_node_or_null("Contact") as Node3D
+	if shadow:
+		shadow.transform = back * Transform3D(Basis(), Vector3(0, 0.035, 0))
 
 
 ## Coarse asphalt keeps the body alive at speed. The rear axle meets the same bump later.

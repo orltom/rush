@@ -1,0 +1,23 @@
+{
+  "blender": "5.2.6",
+  "pillow": "13.0.0",
+  "numpy": "2.6.0",
+  "estate.glb": {
+    "triangles": 5930,
+    "vertices": 4296,
+    "surfaces": 4
+  },
+  "van.glb": {
+    "triangles": 4732,
+    "vertices": 4022,
+    "surfaces": 4
+  },
+  "sha256": {
+    "estate.glb": "0182aeaa5dacf8bd71c3b91b122055bd010e8bf7d794f8518d6a49de8228517f",
+    "van.glb": "704fd54e20a0e9d76b3821e3915b71f374955017c2c5047149687a6246d8b191",
+    "estate_look.png": "5491697b628f536bc8cc349c7ec94cc959a114defe3316a1f700a8a404aa55cf",
+    "estate_kind.png": "bdfa1fe7287e9264c29b21ddcf7c6d2e878b4f6549847034e22c772b56f8cf4a",
+    "van_look.png": "bc675bcf45f7a26d40281f833e8f04ebfbbb3a56baccd623172ab2f954dad04b",
+    "van_kind.png": "af33fdb204bb17f49a123f72a4b9f49c8525a5ab79a7e9ecb3892668d68380e6"
+  }
+}
