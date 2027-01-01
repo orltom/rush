@@ -1,5 +1,9 @@
 # Pacific Rush
 
+[![Build and tests](https://github.com/orltom/rush/actions/workflows/ci.yml/badge.svg)](https://github.com/orltom/rush/actions/workflows/ci.yml)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE.md)
+[![Media and docs license: CC BY 4.0](https://img.shields.io/badge/media%20%26%20docs-CC%20BY%204.0-lightgrey)](LICENSE.md)
+
 Pacific Rush is a personal hobby project. The original Godot arcade racer was built in three days with Claude Code and ChatGPT Cloud. The experiment asked how far someone without game development experience could get with AI, a project plan, architecture decisions and design principles.
 
 This repository ports that game in small steps. See the [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [storybook](docs/STORYBOOK.md), [porting plan](docs/RESTART_PLAN.md) and [research notes](docs/research/). The [experiment notes](docs/EXPERIMENT.md) describe what happened in the original project.
