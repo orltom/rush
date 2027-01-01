@@ -1,27 +1,31 @@
 # Architecture
 
-Godot will run the game, including input, simulation, rendering, audio and menus. Blender will be used to author art. Godot will import the exported models and textures.
+## From Blender to Godot
+
+Blender is used to author cars, buildings and scenery. Godot imports the
+exported GLB files and textures and runs the game, including input,
+simulation, rendering, audio and menus.
+
+## Game components
+
+This table describes the target architecture. The short course currently uses
+one car and keyboard input.
 
 | Component | Interface |
 | --- | --- |
-| Input and rivals | Send the same driving commands to the vehicle controller. |
-| Track and car catalogs | Supply validated definitions with stable IDs to the race. |
-| Track | Share road geometry and lane data with vehicles, rivals and scenery. |
-| Race and vehicle simulation | Handle the grid, clock, standings, result and car motion. |
-| Presentation | Read race and vehicle state to show the camera, HUD, audio and effects. |
-| Local profile | Save settings and best times on the device. Use safe defaults if the save cannot be read. |
+| Track and car catalogs | Provide validated `TrackDefinition` and `VehicleDefinition` resources with stable IDs. The selection screen passes the chosen resources to the race. |
+| Input and AI | Produce a `DrivingCommand` for steering, throttle, brake and other controls. The vehicle controller consumes the same command from each source. |
+| Track | `TrackQuery` gives physics, AI and scenery the same road geometry and lane layout. |
+| Simulation | `VehicleController` advances the car. The race director owns the grid, race clock, ranking and result. |
+| Presentation | The camera, models, audio and HUD read simulation state and show it to the player. |
+| Local profile | Stores settings and best times on the device. The game uses safe defaults if it cannot read the save. |
 
-Start with one short course and one car. Add cars and tracks through the catalogs as their issues are reached.
+Add a car or track through its resource and catalog entry. Add an input source
+by supplying a driving command. Each extension uses the existing race and
+vehicle logic. See the [ADRs](adr/) for the decisions behind these interfaces.
 
-## Driving the short course
+## Build and release
 
-The [driving scene](../game/main.tscn) reads keyboard input and sends a
-`DrivingCommand` to the `VehicleController` once per physics step. The car
-profile sets acceleration, braking, grip and steering response.
-
-The controller measures progress along the road and offset from its centre.
-`TrackQuery` converts that position into a 3D pose. The road mesh and its
-collision use the same track data. The controller handles road-edge impacts
-in track coordinates. A hard hit stops the car for one second, then resets it
-in a lane at the same point along the road. The camera and HUD read the
-controller state to show motion, speed, nitro and recovery.
+CI calls the same tasks as a developer. Pull requests run `task check`.
+Native packaging, tests of the unpacked game and publication are covered by
+the [release package issue](https://github.com/orltom/rush/issues/14).
