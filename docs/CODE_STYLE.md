@@ -33,6 +33,8 @@ for routine changes and verify native packages and artifact E2E before a
 release. The owner merges through a pull request after the required checks
 and approvals pass.
 
+Pull requests that only change files in `docs/` or Markdown files skip the automated game checks.
+
 ## Integration tests
 
 Name the scenario after the situation in the game. Use **Given** for the setup,
