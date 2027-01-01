@@ -6,6 +6,7 @@ const RIVAL_COLOURS := [
 ]
 
 var race: RaceDirector
+var sound: RaceAudio
 var _road_models: Dictionary[VehicleController, Node3D] = {}
 var _springs: Dictionary[VehicleController, Suspension] = {}
 var _chase := ChaseMotion.new()
@@ -29,6 +30,19 @@ func _ready() -> void:
 	_car_template.hide()
 	_camera.make_current()
 	_action.grab_focus()
+	sound = RaceAudio.new()
+	add_child(sound)
+	sound.play_music($ShortCoast.track.definition.music)
+	_show_sound()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if sound.mix.handle(event):
+		_show_sound()
+
+
+func _show_sound() -> void:
+	$HUD/Sound.text = sound.mix.summary()
 
 
 func _physics_process(delta: float) -> void:
@@ -36,7 +50,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if Input.is_action_just_pressed("restart"):
 		_start_race()
-	race.advance(delta, KeyboardInput.read())
+	var command := KeyboardInput.read()
+	sound.before_step(race)
+	race.advance(delta, command)
+	sound.after_step(delta, race, command)
 	_present(delta)
 	if race.phase == RaceDirector.Phase.FINISHED and not _overlay.visible:
 		_headline.text = (
@@ -55,6 +72,7 @@ func _physics_process(delta: float) -> void:
 func _start_race() -> void:
 	race = RaceDirector.new($ShortCoast.track, VehicleDefinition.new())
 	_chase = ChaseMotion.new()
+	sound.start(race)
 	_build_road_models()
 	_overlay.hide()
 	_present(get_physics_process_delta_time())
@@ -116,6 +134,7 @@ func _pose_car(model: Node3D, car: VehicleController, road_pose: Transform3D, de
 	var spring := _springs[car]
 	spring.advance(delta, car, race.road.curvature(car.distance_m))
 	if car.hit_mps > 0.0:
+		sound.hit(car, race.road, road_pose.origin)
 		spring.hit(car.hit_mps, car.hit_at, car.yaw)
 		car.hit_mps = 0.0
 	model.transform = road_pose.rotated_local(Vector3.UP, -car.yaw) * spring.body()

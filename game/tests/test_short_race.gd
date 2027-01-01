@@ -76,6 +76,7 @@ func _play() -> void:
 	_expect(retry.player.vehicle.distance_m == grid and retry.result_rank == 0, "Grid resets")
 	if not _failed:
 		print("Short race replay passed")
+	await preload("res://shared/quiet_exit.gd").settle(self)
 	quit(1 if _failed else 0)
 
 

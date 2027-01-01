@@ -10,3 +10,5 @@ extends Resource
 @export var steer_limit := 0.23
 @export var tail_slide := 1.0
 @export var ride_stiffness := 1.0
+## A car without a voice of its own borrows one, see CarSounds.
+@export var sound: VehicleSound

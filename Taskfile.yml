@@ -43,7 +43,7 @@ tasks:
       - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat game/
 
   check:
-    desc: Check GDScript, GitHub Actions, Godot import, the test route and arcade driving
+    desc: Check GDScript, GitHub Actions, Godot import, and the game scenarios
     deps: [setup]
     cmds:
       - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat --check game/
@@ -68,3 +68,6 @@ tasks:
       - >-
         XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
         .tools/godot --headless --path game --script res://tests/test_coastal_look.gd
+      - >-
+        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
+        .tools/godot --headless --fixed-fps 60 --path game --script res://tests/test_race_audio.gd

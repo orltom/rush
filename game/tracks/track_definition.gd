@@ -12,6 +12,7 @@ const STEP_M := 2
 @export var peak_grade := 0.035
 @export var tunnel := Vector2i.ZERO
 @export var ceiling_m := 8.0
+@export var music: AudioStream
 
 
 func validation_error() -> String:

@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="TrackDefinition" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://tracks/track_definition.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://b8qmboxkways6" path="res://tracks/pacific_coast/pacific_dusk.ogg" id="2"]
 
 [resource]
 script = ExtResource("1")
 id = &"short_coast"
 turn_radians = 0.34
 tunnel = Vector2i(300, 380)
+music = ExtResource("2")

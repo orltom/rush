@@ -1,6 +1,14 @@
 class_name KeyboardInput
 extends RefCounted
 
+## Digits are bound by position, so they work on every layout and while Shift fires nitro.
+const SOUND_KEYS := {
+	"music_down": KEY_1,
+	"music_up": KEY_2,
+	"effects_down": KEY_3,
+	"effects_up": KEY_4,
+}
+
 
 static func bind_keys() -> void:
 	var bindings := {
@@ -9,6 +17,7 @@ static func bind_keys() -> void:
 		"nitro": [KEY_SHIFT],
 		"restart": [KEY_R],
 		"handbrake": [KEY_SPACE],
+		"mute": [KEY_N],
 		"left": [KEY_A, KEY_LEFT],
 		"right": [KEY_D, KEY_RIGHT],
 	}
@@ -20,6 +29,13 @@ static func bind_keys() -> void:
 			var event := InputEventKey.new()
 			event.keycode = key
 			InputMap.action_add_event(action, event)
+	for action: String in SOUND_KEYS:
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
+		var event := InputEventKey.new()
+		event.physical_keycode = SOUND_KEYS[action]
+		InputMap.action_add_event(action, event)
 
 
 static func read() -> DrivingCommand:
