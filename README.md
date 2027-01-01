@@ -10,9 +10,7 @@ Pacific Rush is a personal hobby project and a 3D arcade racer built with Godot.
 
 ## Game evolution
 
-![The game evolves from a test road and the first playable race to three full-length tracks](docs/media/pacific-rush-evolution.gif)
-
-[Open the 28-second MP4](docs/media/pacific-rush-evolution.mp4) for a version with playback controls.
+![28-second development montage showing the test course, first race, full grid, coastal scenery, car selection and three full-length tracks](docs/media/pacific-rush-evolution.gif)
 
 ## The experiment
 
