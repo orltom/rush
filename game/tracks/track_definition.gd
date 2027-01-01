@@ -10,6 +10,8 @@ const STEP_M := 2
 @export var turn_radians := 0.28
 @export var wavelength_m := 640.0
 @export var peak_grade := 0.035
+@export var tunnel := Vector2i.ZERO
+@export var ceiling_m := 8.0
 
 
 func validation_error() -> String:
@@ -31,4 +33,9 @@ func _alignment_error() -> String:
 		return "Invalid bend"
 	if not is_finite(peak_grade) or absf(peak_grade) > 0.14:
 		return "Invalid grade"
+	if tunnel != Vector2i.ZERO:
+		if tunnel.x <= 0 or tunnel.y <= tunnel.x or tunnel.y >= length_m:
+			return "Tunnel must lie within the road"
+		if tunnel.x % STEP_M != 0 or tunnel.y % STEP_M != 0 or ceiling_m < 4.0:
+			return "Invalid tunnel dimensions"
 	return ""

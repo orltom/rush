@@ -20,14 +20,14 @@ tasks:
   python-tools:
     internal: true
     run: once
-    sources:
-      - scripts/requirements.txt
-    generates:
-      - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat
-      - HOME="{{.CHECK_HOME}}" .venv/bin/gdlint
+    status:
+      - cmp -s scripts/requirements.txt .venv/requirements.txt
+      - test "$(.venv/bin/gdformat --version)" = "gdformat 4.5.0"
+      - test "$(.venv/bin/gdlint --version)" = "gdlint 4.5.0"
     cmds:
       - python3 -m venv .venv
       - .venv/bin/python -m pip install -r scripts/requirements.txt
+      - cp scripts/requirements.txt .venv/requirements.txt
 
   run:
     desc: Launch the current project
@@ -65,3 +65,6 @@ tasks:
       - >-
         XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
         .tools/godot --headless --path game --script res://tests/test_body_motion.gd
+      - >-
+        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
+        .tools/godot --headless --path game --script res://tests/test_coastal_look.gd

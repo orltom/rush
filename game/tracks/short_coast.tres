@@ -6,3 +6,4 @@
 script = ExtResource("1")
 id = &"short_coast"
 turn_radians = 0.34
+tunnel = Vector2i(300, 380)

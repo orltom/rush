@@ -1,0 +1,9 @@
+{
+  "blender": "4.5.9 LTS",
+  "sha256": "078328c34c5d0272bdc666ba7e23acdc1c289d851a415f566f950701bc120788",
+  "triangles": {
+    "Body": 52,
+    "Left": 44,
+    "Right": 44
+  }
+}
