@@ -47,7 +47,7 @@ body motion, sound, the catalogs and the picture settings. Use `task test CASE=c
 a single one.
 
 `task drives` runs whole races. The [long track scenarios](../game/tests/integration/test_long_track.gd)
-drive Pacific Highway with each car and check the race time, the road, the land and the
+drive every long track with each car and check the race time, the road, the land and the
 buildings. The [selection scenarios](../game/tests/integration/test_selection.gd) cover the
 menu, settings, best times and a damaged save.
 

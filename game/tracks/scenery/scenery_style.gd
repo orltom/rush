@@ -52,6 +52,9 @@ extends Resource
 ## Lowest and highest place on the slope, as a share of its height.
 @export var tree_belt := Vector2(0.15, 0.8)
 
+## Cacti, camps and vultures of the desert.
+@export var canyon_life := false
+
 @export_group("Skyline")
 @export var ridge := Color("495364")
 @export var ridge_haze := Color(0.45, 0.40, 0.52)

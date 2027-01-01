@@ -26,6 +26,8 @@ FAST = {
     "handling120": "--headless --path game --fixed-fps 120 --script res://tests/integration/test_handling.gd",
 }
 DRIVES = {
+    "alpine": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_long_track.gd -- --track=alpine_pass",
+    "canyon": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_long_track.gd -- --track=red_canyon",
     "select": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_selection.gd",
     "highway": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_long_track.gd -- --track=pacific_highway",
     "field": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_full_field.gd",

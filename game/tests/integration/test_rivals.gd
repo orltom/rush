@@ -525,7 +525,7 @@ func _duels() -> void:
 
 ## A driver far behind takes more risks, with the same car. One in front does not wait.
 func _chase() -> void:
-	var road := TrackQuery.new(TrackCatalog.new().find(&"pacific_highway"))
+	var road := TrackQuery.new(TrackCatalog.new().find(&"alpine_pass"))
 	var reach := {}
 	for behind: float in [0.0, 400.0]:
 		var car := VehicleController.new(profiles[0])

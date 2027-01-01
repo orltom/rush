@@ -1,5 +1,5 @@
 extends SceneTree
-## A long track, named by --track=: a road from sections, land that keeps off the
+## One of the long tracks, named by --track=: a road from sections, land that keeps off the
 ## road, a race that lasts as long as planned and traffic from start to finish.
 
 const RACE_SCENE := preload("res://race/coastal_race.tscn")
@@ -11,6 +11,8 @@ const LONGEST_S := 480.0
 # Tunnels and the least height between the lowest and the highest place of each track.
 const EXPECTED := {
 	&"pacific_highway": Vector2(4, 150),
+	&"alpine_pass": Vector2(3, 350),
+	&"red_canyon": Vector2(5, 50),
 }
 
 var failed := false
@@ -158,6 +160,8 @@ func _mountains_keep_their_distance() -> void:
 	# Given the ranges on both sides
 	var view: Node = load(track.landscape).instantiate()
 	var style := SceneryStyle.new()
+	if view is InlandCourse:
+		style = view.style
 	view.free()
 	var ranges := Skyline.build(road, style, StandardMaterial3D.new(), [-1, 1])
 	var spots := ranges.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array
@@ -195,6 +199,8 @@ func _bad_sections_are_refused() -> void:
 func _land_keeps_off_the_road() -> void:
 	var view: Node = load(track.landscape).instantiate()
 	var terrain := RoadsideTerrain.new()
+	if view is InlandCourse:
+		terrain.style = view.style
 	view.free()
 	terrain.build(road)
 	var centres := PackedVector3Array()

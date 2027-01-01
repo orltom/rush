@@ -62,7 +62,7 @@ if case == "select":
     ok = ok and events == ["SELECT_OK"]
 if case == "audio":
     ok = ok and events == ["AUDIO_OK"]
-if case == "highway":
+if case in ("highway", "alpine", "canyon"):
     ok = ok and events == ["LONG_OK"]
 if case == "catalog":
     ok = ok and events == ["CATALOG_OK"]

@@ -72,8 +72,8 @@ func _browse_production_catalogs() -> void:
 	_check(_ids(scene.tracks) == _ids(TrackCatalog.new().offered()), "Tracks come from the catalog")
 	_check(_ids(scene.vehicles) == [&"balanced", &"power", &"handling"], "Three cars on offer")
 	_check(
-		_ids(scene.tracks) == [&"pacific_highway"],
-		"The long track is on offer, the short course for tests is not"
+		_ids(scene.tracks) == [&"pacific_highway", &"alpine_pass", &"red_canyon"],
+		"Three long tracks, without the short course for tests"
 	)
 	_check(not _ids(scene.vehicles).has(&"test_coupe"), "The fixture car is not on offer")
 	_check(not _ids(scene.tracks).has(&"hills"), "The fixture track is not on offer")
@@ -106,8 +106,13 @@ func _browse_production_catalogs() -> void:
 	_press(scene, KEY_DOWN)
 	_check(scene.focus == 1, "Down moves to the track row")
 	_check(_edge(scene, 1) > 0 and _edge(scene, 0) == 0, "The focus marks the track row")
+	for name_of: String in ["ALPINE PASS", "RED CANYON"]:
+		var before: AudioStream = scene._music.stream
+		_press(scene, KEY_RIGHT)
+		_check(scene._names[1].text == name_of, name_of + " is on offer")
+		_check(scene._music.stream != before, "Each landscape brings its own music")
 	_press(scene, KEY_RIGHT)
-	_check(scene.choice == [2, 0], "A single track stays chosen")
+	_check(scene.choice == [2, 0], "The tracks wrap around")
 	for row in [2, 3]:
 		_press(scene, KEY_S)
 		_check(scene.focus == row and _edge(scene, row) > 0, "The volumes follow")
@@ -190,7 +195,7 @@ func _fixtures_through_the_same_screen() -> void:
 	_check(scene.choice[0] == 3 and scene._names[0].text == "TEST COUPE", "Fourth car listed")
 	_press(scene, KEY_DOWN)
 	_press(scene, KEY_LEFT)
-	_check(scene.choice[1] == 1 and scene._names[1].text == "HILLS", "Added track listed")
+	_check(scene.choice[1] == 3 and scene._names[1].text == "HILLS", "Added track listed")
 	_check(scene._facts[1].text == "LENGTH  160 M     LANES  4", "Facts of the second track")
 	_press(scene, KEY_ENTER)
 	var race: Node = scene.race
@@ -203,7 +208,7 @@ func _fixtures_through_the_same_screen() -> void:
 	race._unhandled_key_input(key)
 	race._pause()
 	_press(scene, KEY_M)
-	_check(scene.choice == [1, 1], "Back with the car picked in the race")
+	_check(scene.choice == [1, 3], "Back with the car picked in the race")
 	root.remove_child(scene)
 	scene.free()
 	await process_frame

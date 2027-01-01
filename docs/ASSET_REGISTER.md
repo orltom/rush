@@ -11,9 +11,10 @@ Third-party material used in the game. See the [project license](../LICENSE.md) 
 | Plants | Poly Haven models listed in [plants.py](../tools/blender/scenery/plants.py) | [CC0 1.0](../licenses/CC0-1.0.txt). Rendered from eight angles. |
 | Rocks | Poly Haven models listed in [rocks.py](../tools/blender/scenery/rocks.py) | [CC0 1.0](../licenses/CC0-1.0.txt). Simplified geometry and 1K textures. |
 | Lettering on the billboards | [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat) in [posters.py](../tools/blender/scenery/posters.py) | SIL OFL 1.1 applies to the font. The image contains rendered text. The font file is not part of this project. |
+| Instruments in the music of Alpine Pass and Red Canyon | [Sound credits](SOUND_CREDITS.md) and [instrument manifest](../tools/audio/instruments.json) | CC BY 4.0, CC BY 3.0 and CC0 for the respective samples. The compositions are original. |
 | Text on the plates and badges of everyday cars | DejaVu Sans Bold in the [export script](../tools/blender/everyday_cars/export.py) | [DejaVu Fonts terms](https://dejavu-fonts.github.io/License.html). The images contain rendered text. The font file is not part of this project. |
 
-The music of Pacific Highway and the countdown, GO and finish signals are original work. Their scripts are in [tools/audio](../tools/audio/).
+The music of all three tracks, the wind of the snowstorm, and the countdown, GO and finish signals are original work. Their scripts are in [tools/audio](../tools/audio/).
 
 The coastal kit, gull and sloop are original models for Pacific Rush. Their Blender sources and export manifests are in [tools/blender](../tools/blender/).
 

@@ -1,0 +1,832 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=88 format=3]
+
+[ext_resource type="Script" path="res://tracks/track_definition.gd" id="1"]
+[ext_resource type="Script" path="res://tracks/track_section.gd" id="2"]
+[ext_resource type="AudioStream" path="res://tracks/red_canyon/canyon_heat.ogg" id="3"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2")
+title = "Mesa start"
+length_m = 560
+bank_m = 11.0
+far_bank_m = 9.0
+gorge_m = 2.0
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+title = "Mesa start"
+length_m = 420
+bank_m = 11.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = 26.0
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+title = "Camp"
+length_m = 460
+place = "camp"
+shelf_m = 34.0
+bank_m = 11.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = -34.0
+rise_m = 2.0
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+title = "Mesa start"
+length_m = 780
+bank_m = 11.0
+far_bank_m = 9.0
+gorge_m = 2.0
+wave_m = 2.4
+wave_pitch_m = 130.0
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2")
+title = "Mesa start"
+length_m = 380
+bank_m = 11.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = 40.0
+rise_m = -2.0
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("2")
+title = "Mesa start"
+length_m = 360
+bank_m = 11.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = -36.0
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 200
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = 50.0
+rise_m = -4.0
+lanes = -1
+wall = 0.7
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 180
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = -54.0
+rise_m = -4.0
+lanes = -1
+wall = 0.7
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 170
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = 52.0
+rise_m = -3.0
+lanes = -1
+wall = 0.7
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 240
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+rise_m = -4.0
+rockfall = true
+wall = 0.8
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 170
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = -50.0
+rise_m = -3.0
+wall = 0.8
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 180
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = 56.0
+rise_m = -3.0
+wall = 0.8
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 160
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = -48.0
+wall = 0.8
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 220
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+wall = 0.8
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("2")
+title = "Slot canyon"
+length_m = 170
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = 46.0
+wall = 0.8
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("2")
+title = "Rock arch"
+length_m = 200
+bank_m = 62.0
+far_bank_m = 58.0
+gorge_m = 2.0
+turn_deg = -20.0
+tunnel = true
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 340
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+rise_m = 12.0
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 260
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+turn_deg = -46.0
+rise_m = 10.0
+
+[sub_resource type="Resource" id="s18"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 280
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+turn_deg = 52.0
+rise_m = 10.0
+
+[sub_resource type="Resource" id="s19"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 460
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+rise_m = 16.0
+
+[sub_resource type="Resource" id="s20"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 300
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+turn_deg = -48.0
+rise_m = 6.0
+
+[sub_resource type="Resource" id="s21"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 320
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+turn_deg = 54.0
+rise_m = 4.0
+
+[sub_resource type="Resource" id="s22"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 620
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+
+[sub_resource type="Resource" id="s23"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 360
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+turn_deg = -52.0
+
+[sub_resource type="Resource" id="s24"]
+script = ExtResource("2")
+title = "Rim road"
+length_m = 340
+bank_m = 34.0
+far_bank_m = 40.0
+gorge_m = 36.0
+turn_deg = 46.0
+
+[sub_resource type="Resource" id="s25"]
+script = ExtResource("2")
+title = "Dust straight"
+length_m = 640
+bank_m = 10.0
+far_bank_m = 9.0
+gorge_m = 2.0
+wave_m = 1.0
+wave_pitch_m = 80.0
+lanes = 1
+
+[sub_resource type="Resource" id="s26"]
+script = ExtResource("2")
+title = "Dust straight"
+length_m = 440
+bank_m = 10.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = 24.0
+rise_m = -3.0
+lanes = 1
+
+[sub_resource type="Resource" id="s27"]
+script = ExtResource("2")
+title = "Dust straight"
+length_m = 560
+bank_m = 10.0
+far_bank_m = 9.0
+gorge_m = 2.0
+wave_m = 0.8
+wave_pitch_m = 70.0
+
+[sub_resource type="Resource" id="s28"]
+script = ExtResource("2")
+title = "Dust straight"
+length_m = 460
+bank_m = 10.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = -42.0
+rise_m = -3.0
+
+[sub_resource type="Resource" id="s29"]
+script = ExtResource("2")
+title = "Dust straight"
+length_m = 420
+bank_m = 10.0
+far_bank_m = 9.0
+gorge_m = 2.0
+turn_deg = 36.0
+
+[sub_resource type="Resource" id="s30"]
+script = ExtResource("2")
+title = "Dust bowl"
+length_m = 340
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+turn_deg = 115.0
+lanes = 1
+
+[sub_resource type="Resource" id="s31"]
+script = ExtResource("2")
+title = "Dust bowl"
+length_m = 400
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+turn_deg = -150.0
+lanes = 1
+
+[sub_resource type="Resource" id="s32"]
+script = ExtResource("2")
+title = "Dust bowl"
+length_m = 360
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+turn_deg = 120.0
+lanes = 1
+
+[sub_resource type="Resource" id="s33"]
+script = ExtResource("2")
+title = "Dust bowl"
+length_m = 320
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+turn_deg = -85.0
+lanes = 1
+
+[sub_resource type="Resource" id="s34"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 260
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = 44.0
+rise_m = -6.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s35"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 220
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = 58.0
+rise_m = -5.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s36"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 210
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = -62.0
+rise_m = -5.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s37"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 380
+bank_m = 72.0
+far_bank_m = 68.0
+rise_m = -6.0
+rockfall = true
+wall = 1.0
+
+[sub_resource type="Resource" id="s38"]
+script = ExtResource("2")
+title = "Gorge tunnel"
+length_m = 320
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = 24.0
+tunnel = true
+
+[sub_resource type="Resource" id="s39"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 230
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = -56.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s40"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 240
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = 60.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s41"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 340
+bank_m = 72.0
+far_bank_m = 68.0
+rockfall = true
+wall = 1.0
+
+[sub_resource type="Resource" id="s42"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 210
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = -50.0
+rise_m = 2.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s43"]
+script = ExtResource("2")
+title = "Gorge tunnel"
+length_m = 420
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = -20.0
+rise_m = 4.0
+tunnel = true
+
+[sub_resource type="Resource" id="s44"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 280
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = 40.0
+rise_m = 9.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s45"]
+script = ExtResource("2")
+title = "Deep gorge"
+length_m = 300
+bank_m = 72.0
+far_bank_m = 68.0
+turn_deg = -38.0
+rise_m = 7.0
+wall = 1.0
+
+[sub_resource type="Resource" id="s46"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 190
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = -56.0
+rise_m = 8.0
+lanes = -1
+
+[sub_resource type="Resource" id="s47"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 180
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = 58.0
+rise_m = 8.0
+lanes = -1
+
+[sub_resource type="Resource" id="s48"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 170
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = -54.0
+rise_m = 8.0
+lanes = -1
+
+[sub_resource type="Resource" id="s49"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 280
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+rise_m = 12.0
+rockfall = true
+
+[sub_resource type="Resource" id="s50"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 170
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = 56.0
+rise_m = 7.0
+
+[sub_resource type="Resource" id="s51"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 180
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = -58.0
+rise_m = -8.0
+
+[sub_resource type="Resource" id="s52"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 180
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = 54.0
+rise_m = -8.0
+
+[sub_resource type="Resource" id="s53"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 320
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+rise_m = -14.0
+
+[sub_resource type="Resource" id="s54"]
+script = ExtResource("2")
+title = "Switch ridge"
+length_m = 170
+bank_m = 30.0
+far_bank_m = 24.0
+gorge_m = 18.0
+turn_deg = -50.0
+rise_m = -7.0
+
+[sub_resource type="Resource" id="s55"]
+script = ExtResource("2")
+title = "Copper mine"
+length_m = 340
+bank_m = 50.0
+far_bank_m = 40.0
+gorge_m = 10.0
+turn_deg = 32.0
+tunnel = true
+
+[sub_resource type="Resource" id="s56"]
+script = ExtResource("2")
+title = "Copper mine"
+length_m = 280
+bank_m = 50.0
+far_bank_m = 40.0
+gorge_m = 10.0
+turn_deg = -28.0
+
+[sub_resource type="Resource" id="s57"]
+script = ExtResource("2")
+title = "Copper mine"
+length_m = 260
+bank_m = 50.0
+far_bank_m = 40.0
+gorge_m = 10.0
+turn_deg = 30.0
+tunnel = true
+
+[sub_resource type="Resource" id="s58"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 420
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+rise_m = -8.0
+
+[sub_resource type="Resource" id="s59"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 340
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+turn_deg = -56.0
+rise_m = -6.0
+
+[sub_resource type="Resource" id="s60"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 360
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+turn_deg = 60.0
+rise_m = -6.0
+
+[sub_resource type="Resource" id="s61"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 520
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+rise_m = -10.0
+
+[sub_resource type="Resource" id="s62"]
+script = ExtResource("2")
+title = "Canyon bridge"
+length_m = 640
+place = "bridge"
+bank_m = 30.0
+far_bank_m = 44.0
+gorge_m = 50.0
+rise_m = 2.0
+
+[sub_resource type="Resource" id="s63"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 380
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+turn_deg = -54.0
+rise_m = -4.0
+
+[sub_resource type="Resource" id="s64"]
+script = ExtResource("2")
+title = "Broken bridge"
+length_m = 460
+bank_m = 24.0
+far_bank_m = 26.0
+gorge_m = 5.0
+gap_m = 26
+
+[sub_resource type="Resource" id="s65"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 300
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+turn_deg = 46.0
+rockfall = true
+
+[sub_resource type="Resource" id="s66"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 280
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+turn_deg = -50.0
+
+[sub_resource type="Resource" id="s67"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 640
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+rise_m = 4.0
+
+[sub_resource type="Resource" id="s68"]
+script = ExtResource("2")
+title = "Great canyon"
+length_m = 320
+bank_m = 56.0
+far_bank_m = 50.0
+gorge_m = 30.0
+turn_deg = 52.0
+rise_m = 4.0
+
+[sub_resource type="Resource" id="s69"]
+script = ExtResource("2")
+title = "Desert town"
+length_m = 260
+place = "village"
+shelf_m = 34.0
+bank_m = 12.0
+far_bank_m = 10.0
+turn_deg = -26.0
+
+[sub_resource type="Resource" id="s70"]
+script = ExtResource("2")
+title = "Desert town"
+length_m = 300
+place = "village"
+shelf_m = 34.0
+bank_m = 12.0
+far_bank_m = 10.0
+turn_deg = 22.0
+
+[sub_resource type="Resource" id="s71"]
+script = ExtResource("2")
+title = "Desert town"
+length_m = 280
+place = "village"
+shelf_m = 34.0
+bank_m = 12.0
+far_bank_m = 10.0
+
+[sub_resource type="Resource" id="s72"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 220
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+turn_deg = -52.0
+
+[sub_resource type="Resource" id="s73"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 210
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+turn_deg = 50.0
+rise_m = 2.0
+
+[sub_resource type="Resource" id="s74"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 200
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+turn_deg = -46.0
+rise_m = -2.0
+
+[sub_resource type="Resource" id="s75"]
+script = ExtResource("2")
+title = "Desert stop"
+length_m = 540
+shelf_m = 38.0
+bank_m = 12.0
+far_bank_m = 14.0
+gorge_m = 3.0
+rest_stop = true
+
+[sub_resource type="Resource" id="s76"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 220
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+turn_deg = 54.0
+
+[sub_resource type="Resource" id="s77"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 230
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+turn_deg = -56.0
+rise_m = 2.0
+
+[sub_resource type="Resource" id="s78"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 260
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+turn_deg = 38.0
+rise_m = -2.0
+
+[sub_resource type="Resource" id="s79"]
+script = ExtResource("2")
+title = "Dry river"
+length_m = 700
+bank_m = 18.0
+far_bank_m = 26.0
+gorge_m = 6.0
+wave_m = 0.8
+wave_pitch_m = 70.0
+
+[sub_resource type="Resource" id="s80"]
+script = ExtResource("2")
+title = "Finish"
+length_m = 420
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+turn_deg = -30.0
+
+[sub_resource type="Resource" id="s81"]
+script = ExtResource("2")
+title = "Finish"
+length_m = 380
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+turn_deg = 34.0
+
+[sub_resource type="Resource" id="s82"]
+script = ExtResource("2")
+title = "Finish"
+length_m = 820
+bank_m = 12.0
+far_bank_m = 10.0
+gorge_m = 2.0
+
+[resource]
+script = ExtResource("1")
+id = &"red_canyon"
+display_name = "Red Canyon"
+length_m = 27900
+lane_count = 3
+open_side = -1
+music = ExtResource("3")
+landscape = "res://tracks/red_canyon/red_canyon.tscn"
+sections = Array[ExtResource("2")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("s23"), SubResource("s24"), SubResource("s25"), SubResource("s26"), SubResource("s27"), SubResource("s28"), SubResource("s29"), SubResource("s30"), SubResource("s31"), SubResource("s32"), SubResource("s33"), SubResource("s34"), SubResource("s35"), SubResource("s36"), SubResource("s37"), SubResource("s38"), SubResource("s39"), SubResource("s40"), SubResource("s41"), SubResource("s42"), SubResource("s43"), SubResource("s44"), SubResource("s45"), SubResource("s46"), SubResource("s47"), SubResource("s48"), SubResource("s49"), SubResource("s50"), SubResource("s51"), SubResource("s52"), SubResource("s53"), SubResource("s54"), SubResource("s55"), SubResource("s56"), SubResource("s57"), SubResource("s58"), SubResource("s59"), SubResource("s60"), SubResource("s61"), SubResource("s62"), SubResource("s63"), SubResource("s64"), SubResource("s65"), SubResource("s66"), SubResource("s67"), SubResource("s68"), SubResource("s69"), SubResource("s70"), SubResource("s71"), SubResource("s72"), SubResource("s73"), SubResource("s74"), SubResource("s75"), SubResource("s76"), SubResource("s77"), SubResource("s78"), SubResource("s79"), SubResource("s80"), SubResource("s81"), SubResource("s82")])

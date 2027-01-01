@@ -2,7 +2,7 @@
 
 Usage: plants.py <folder with the .blend files> <output folder> [sheet]...
 
-A scanned tree has millions of triangles. Every sheet shows some plants, one per row, seen
+A scanned fir has millions of triangles. Every sheet shows some plants, one per row, seen
 from VIEWS directions. <sheet>_color.webp holds colour and coverage, <sheet>_normal.webp the
 direction of the surface as the camera sees it, with the height in a leaf-soft shade in blue.
 The size of every plant in metres goes to plants.json."""
@@ -21,6 +21,14 @@ from PIL import Image
 VIEWS = 8
 # Per sheet: width and height of one picture, and file and object of every plant.
 SHEETS = {
+    "fir": (256, 640, [
+        ("fir_tree_01", "fir_tree_01_a_LOD0"),
+        ("fir_tree_01", "fir_tree_01_b_LOD0"),
+        ("fir_tree_01", "fir_tree_01_c_LOD0"),
+        ("fir_sapling_medium", "fir_sapling_medium_a_LOD0"),
+        ("fir_sapling_medium", "fir_sapling_medium_b_LOD0"),
+        ("fir_sapling_medium", "fir_sapling_medium_c_LOD0"),
+    ]),
     "coast": (384, 512, [
         ("island_tree_01", "island_tree_01_LOD0"),
         ("island_tree_02", "island_tree_02_LOD0"),
@@ -35,6 +43,14 @@ SHEETS = {
         ("didelta_spinosa", "didelta_spinosa_large_LOD0"),
         ("didelta_spinosa", "didelta_spinosa_small_LOD0"),
         ("fern_02", "fern_02_b"),
+    ]),
+    "desert": (320, 384, [
+        ("quiver_tree_01", "quiver_tree_01_LOD0"),
+        ("quiver_tree_02", "quiver_tree_02_LOD0"),
+        ("searsia_burchellii", "searsia_burchellii_medium_LOD0"),
+        ("othonna_cerarioides", "othonna_cerarioides_a_LOD0"),
+        ("othonna_cerarioides", "othonna_cerarioides_c_LOD0"),
+        ("didelta_spinosa", "didelta_spinosa_medium_LOD0"),
     ]),
 }
 
