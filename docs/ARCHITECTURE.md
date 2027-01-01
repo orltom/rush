@@ -8,8 +8,8 @@ simulation, rendering, audio and menus.
 
 ## Game components
 
-This table describes the target architecture. The short course currently uses
-one car and keyboard input.
+This table describes the target architecture. The short course currently has
+one player car, one rival and keyboard controls.
 
 | Component | Interface |
 | --- | --- |
