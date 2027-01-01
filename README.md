@@ -22,7 +22,7 @@ I used Given/When/Then tests to check the race flow. The [experiment notes](docs
 
 ## Download and play
 
-When a build is published, download the Linux `.tar.gz` or macOS `.zip` from [Releases](../../releases). Extract the whole archive. On Linux, run `./PacificRush` alongside its `.pck` file. On macOS, open `PacificRush.app`.
+When a build is published, download the Linux `.tar.gz` or macOS `.zip` under **Assets** on the [Releases page](../../releases). Extract the whole archive. On Linux, run `./PacificRush` alongside its `.pck` file. On macOS, open `PacificRush.app`.
 
 - **Menu:** use the arrow keys to choose a car and track. Press **Enter** to race. **G** changes graphics quality, **R** changes resolution mode, **F11** toggles fullscreen and **N** toggles sound.
 - **Race:** use **WASD** or the **arrow keys** to drive, **Shift** for nitro, **Space** for the handbrake and **Esc** to pause.
