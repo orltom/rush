@@ -3,7 +3,7 @@ version: '3'
 tasks:
   setup:
     desc: Install the pinned development tools
-    deps: [tools, python]
+    deps: [tools, python-tools]
 
   tools:
     internal: true
@@ -14,7 +14,7 @@ tasks:
     cmds:
       - scripts/bootstrap tools
 
-  python:
+  python-tools:
     internal: true
     run: once
     sources:
@@ -35,7 +35,7 @@ tasks:
 
   format:
     desc: Format GDScript files
-    deps: [python]
+    deps: [python-tools]
     cmds:
       - .venv/bin/gdformat game/
 
