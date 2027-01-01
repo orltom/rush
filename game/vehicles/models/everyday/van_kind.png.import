@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://xj2m861nxg4s"
 path.s3tc="res://.godot/imported/van_kind.png-cb16e2433245739705ea88286e4f7ccc.s3tc.ctex"
+path.etc2="res://.godot/imported/van_kind.png-cb16e2433245739705ea88286e4f7ccc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://vehicles/models/everyday/van_kind.png"
-dest_files=["res://.godot/imported/van_kind.png-cb16e2433245739705ea88286e4f7ccc.s3tc.ctex"]
+dest_files=["res://.godot/imported/van_kind.png-cb16e2433245739705ea88286e4f7ccc.s3tc.ctex", "res://.godot/imported/van_kind.png-cb16e2433245739705ea88286e4f7ccc.etc2.ctex"]
 
 [params]
 

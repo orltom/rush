@@ -41,24 +41,28 @@ scenarios, keep the seed loop separate from the checks. Check ongoing behaviour
 at the relevant physics step. Helpers can prepare the setup while the main
 action and assertions stay visible.
 
-The [route scenarios](../game/tests/test_short_coast.gd) check track data,
-lane positions and road collision. The [driving scenarios](../game/tests/test_arcade_driving.gd)
-check steering, braking, nitro, recovery and reaching the finish. The [race field scenarios](../game/tests/test_race_field.gd) check seeded rivals,
-traffic, overtaking and car contact. The [body motion scenarios](../game/tests/test_body_motion.gd)
-check suspension, drift and chase camera recovery. The [coastal look scenarios](../game/tests/test_coastal_look.gd)
-check that the tunnel and ridge load and dusk resets on retry. The [race audio scenarios](../game/tests/test_race_audio.gd)
-check which sounds an event plays, the volume and mute keys, and that the music
-keeps playing. The [car scenarios](../game/tests/test_cars.gd) check that the three
-cars drive, look and sound different, that the menu picks the right one, and that
-racers and traffic follow the light. These scenarios run headless with `task check`.
+`task test` runs the [component scenarios](../game/tests/integration/) side by side. They
+cover handling at 30 and 120 steps per second, crashes, rivals, traffic, road sections,
+body motion, sound, the catalogs and the picture settings. Use `task test CASE=crash` for
+a single one.
+
+`task drives` runs whole races. The [long track scenarios](../game/tests/integration/test_long_track.gd)
+drive Pacific Highway with each car and check the race time, the road, the land and the
+buildings. The [selection scenarios](../game/tests/integration/test_selection.gd) cover the
+menu, settings, best times and a damaged save.
+
+`task check` runs both. Every case gets a user folder of its own, and
+[scripts/verify](../scripts/verify) also fails on engine errors in the log. The short coast
+track is a fixture for these checks and is not offered to players. `task soak` drives 100
+seeded races and is not part of CI.
 
 ## End-to-end tests
 
-The [short race replay](../game/tests/test_short_race.gd) sends key events
-through the same input path as the player. It checks the start menu, countdown,
-finish result and retry. It runs headless with `task check`.
-The [release package checks](https://github.com/orltom/rush/issues/14) will
-run an automated replay from the unpacked build.
+[SliceReplay](../game/ui/slice_replay.gd) plays the real game from launch to exit. It sends
+key events and reads the game state, so it follows the same rules as a player. The cases
+`slice` and `slice30` run it with `task check`. The
+[release package checks](https://github.com/orltom/rush/issues/14) will run it from the
+unpacked build.
 
 Add a regression test when a bug or a risk shows up. Headless tests prove the game
 flow. Check picture, sound and performance on a device and record them separately.

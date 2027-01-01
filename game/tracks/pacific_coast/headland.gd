@@ -12,15 +12,14 @@ const INLAND_STEPS := 32
 const SEAWARD_STEPS := 9
 
 var grass_blades := 14
-var coast: TrackDefinition
+var coast := TrackCatalog.new().find(&"pacific_coast")
 var _material := ShaderMaterial.new()
 var _mesh := SurfaceTool.new()
 var _rng := RandomNumberGenerator.new()
 var _noise := FastNoiseLite.new()
 
 
-func build(pose: Callable, definition: TrackDefinition) -> void:
-	coast = definition
+func build(pose: Callable) -> void:
 	_rng.seed = 123
 	_noise.seed = 123
 	_noise.frequency = 0.08

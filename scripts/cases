@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Run test cases side by side, one Godot per processor core, and show only what failed.
+Usage: scripts/cases fast|drives|all|<case> ... (JOBS=number limits how many run at once)"""
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+# The longest come first, so the last ones to finish are short.
+FAST = {
+    "audio": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_audio.gd",
+    "series": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_race_series.gd",
+    "race": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_race.gd",
+    "tracks": "--headless --path game --script res://tests/integration/test_tracks.gd",
+    "rivals": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_rivals.gd",
+    "surface": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_surface.gd",
+    "traffic": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_traffic.gd",
+    "crash": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_crash.gd",
+    "picture": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_picture.gd",
+    "crash30": "--headless --path game --fixed-fps 30 --script res://tests/integration/test_crash.gd",
+    "body": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_body_motion.gd",
+    "catalog": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_catalog.gd",
+    "handling30": "--headless --path game --fixed-fps 30 --script res://tests/integration/test_handling.gd",
+    "handling120": "--headless --path game --fixed-fps 120 --script res://tests/integration/test_handling.gd",
+}
+DRIVES = {
+    "select": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_selection.gd",
+    "highway": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_long_track.gd -- --track=pacific_highway",
+    "field": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_full_field.gd",
+    "pacific": "--headless --path game --fixed-fps 60 --script res://tests/integration/test_coastal_drive.gd",
+    "slice": "--path game",
+    "slice30": "--path game",
+}
+ALL = DRIVES | FAST
+LINE = "=" * 72
+
+
+def run(case):
+    began = time.monotonic()
+    # Every case has a user folder of its own, so none finds the settings of another.
+    home = Path("reports/home", case).absolute()
+    home.mkdir(parents=True, exist_ok=True)
+    env = os.environ | {"HOME": str(home), "XDG_DATA_HOME": str(home), "XDG_CONFIG_HOME": str(home)}
+    result = subprocess.run(["scripts/verify", case, ".tools/godot", *ALL[case].split()], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    return case, result.returncode, result.stdout, time.monotonic() - began
+
+
+def main():
+    wanted = []
+    for name in sys.argv[1:] or ["fast"]:
+        wanted += {"fast": FAST, "drives": DRIVES, "all": ALL}.get(name, [name])
+    unknown = [name for name in wanted if name not in ALL]
+    if unknown:
+        sys.exit(f"Unknown: {', '.join(unknown)}. There are: {', '.join(sorted(ALL))}")
+    wanted.sort(key=list(ALL).index)
+    began = time.monotonic()
+    subprocess.run(["scripts/verify", "import", ".tools/godot", "--headless", "--path", "game", "--import"],
+                   check=True, stdout=subprocess.DEVNULL)
+    cores = os.cpu_count() or 2
+    jobs = int(os.environ.get("JOBS") or max(2, cores * 3 // 4))
+    print(f"{len(wanted)} cases, {jobs} at once", flush=True)
+    failed = []
+    with ThreadPoolExecutor(jobs) as pool:
+        for done in as_completed([pool.submit(run, case) for case in wanted]):
+            case, code, log, seconds = done.result()
+            print(f"{'PASS' if code == 0 else 'FAIL'}  {case:<12}{seconds:6.1f} s", flush=True)
+            if code:
+                failed.append(case)
+                print(f"{LINE}\n{log}\n{LINE}", flush=True)
+    if {"handling30", "handling120"} <= set(wanted) and not failed:
+        # The same inputs give the same drive at every frame rate.
+        slow, quick = (Path(f"reports/{name}.replay").read_bytes() for name in ("handling30", "handling120"))
+        if slow != quick:
+            failed.append("replays differ")
+    print(f"{time.monotonic() - began:.0f} s, {'all passed' if not failed else 'failed: ' + ', '.join(failed)}")
+    sys.exit(bool(failed))
+
+
+if __name__ == "__main__":
+    main()

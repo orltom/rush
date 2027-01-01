@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"civilian"
+display_name = "Civilian"
+paint = Color(0.541176471, 0.568627451, 0.588235294, 1)
+mass_kg = 1500.0
+power_w = 110000.0
+launch_n = 6500.0
+brake_n = 14000.0
+grip = 1.05
+response_s = 0.28
+steer_limit = 0.2

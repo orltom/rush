@@ -30,11 +30,17 @@ tasks:
       - cp scripts/requirements.txt .venv/requirements.txt
 
   run:
-    desc: Launch the current project
+    desc: Play the game (SEED=number varies the rivals, FULLSCREEN=true, LOG=true writes reports/ride.log)
     deps: [tools]
     cmds:
+      # Refresh the import cache so new assets and classes load after a pull.
       - scripts/check-import
-      - .tools/godot --path game
+      - >-
+        .tools/godot --path game res://ui/race_select.tscn
+        {{if eq (default "false" .FULLSCREEN) "true"}}--fullscreen{{end}}
+        --
+        {{if .SEED}}--seed={{.SEED}}{{end}}
+        {{if eq (default "false" .LOG) "true"}}--log{{end}}
 
   format:
     desc: Format GDScript files
@@ -42,35 +48,39 @@ tasks:
     cmds:
       - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat game/
 
-  check:
-    desc: Check GDScript, GitHub Actions, Godot import, and the game scenarios
-    deps: [setup]
+  lint:
+    desc: Check formatting, GDScript and GitHub Actions workflows
+    deps: [tools, python-tools]
     cmds:
       - HOME="{{.CHECK_HOME}}" .venv/bin/gdformat --check game/
       - HOME="{{.CHECK_HOME}}" .venv/bin/gdlint game/
       - .tools/actionlint
+
+  test:
+    desc: Run the component scenarios side by side (CASE=name for a single one, JOBS=number)
+    deps: [tools]
+    cmds:
+      - scripts/cases {{default "fast" .CASE}}
+
+  drives:
+    desc: Drive whole races and play the game from start to end
+    deps: [tools]
+    cmds:
+      - scripts/cases drives
+
+  check:
+    desc: Run everything a pull request needs
+    deps: [tools]
+    cmds:
+      - task: lint
       - scripts/check-import
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --path game --script res://tests/test_short_coast.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --path game --script res://tests/test_arcade_driving.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --fixed-fps 60 --path game --script res://tests/test_short_race.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --path game --script res://tests/test_race_field.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --path game --script res://tests/test_body_motion.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --path game --script res://tests/test_coastal_look.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --fixed-fps 60 --path game --script res://tests/test_race_audio.gd
-      - >-
-        XDG_DATA_HOME="{{.ROOT_DIR}}/.tools/data" XDG_CACHE_HOME="{{.ROOT_DIR}}/.tools/cache"
-        .tools/godot --headless --fixed-fps 60 --path game --script res://tests/test_cars.gd
+      - scripts/cases all
+
+  soak:
+    desc: Drive 100 seeded races on the long tracks, about 20 minutes (FROM and COUNT for a part)
+    deps: [tools]
+    vars:
+      FROM: '{{default "0" .FROM}}'
+      COUNT: '{{default "100" .COUNT}}'
+    cmds:
+      - .tools/godot --headless --path game --script res://tests/soak/race_soak.gd -- --from={{.FROM}} --count={{.COUNT}}

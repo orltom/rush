@@ -4,6 +4,13 @@ extends RefCounted
 ## otherwise the engine reports them as leaked.
 
 
+## Leave the game from whatever scene is running. The scenes go first, so nothing of the
+## caller may be needed afterwards.
+static func leave(tree: SceneTree) -> void:
+	await settle(tree)
+	tree.quit()
+
+
 static func settle(tree: SceneTree) -> void:
 	for scene in tree.root.get_children():
 		scene.queue_free()

@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Check real engine logs even when Godot exits successfully after a script error."""
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+case, *command = sys.argv[1:]
+# The game plays itself from the menu to the exit.
+playthrough = case in ("slice", "slice30")
+if playthrough:
+    command += ["--headless", "--fixed-fps", "30" if case == "slice30" else "60", "--", "--slice"]
+out = Path("reports")
+out.mkdir(exist_ok=True)
+start = time.monotonic()
+try:
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            timeout=300)
+    code, raw = result.returncode, result.stdout
+except subprocess.TimeoutExpired as error:
+    code, raw = 124, error.stdout or b""
+except OSError as error:
+    code, raw = 127, str(error).encode()
+log = raw.decode(errors="replace")
+(out / f"{case}.log").write_text(log)
+print(log)
+ok = code == 0 and not re.search(r"ERROR:|Parse Error|SCRIPT ERROR|FATAL:", log)
+events = re.findall(r"^EVENT (\w+)", log, re.M)
+if playthrough:
+    ok = ok and events == (
+        "MENU RACE_BALANCED CONTACT CRASH RESET FINISH RETRY MENU "
+        "RACE_POWER FINISH MENU RACE_HANDLING FINISH MENU EXIT").split()
+if case in ("handling30", "handling120"):
+    trace = re.findall(r"^REPLAY [0-9. -]+$", log, re.M)
+    ok = ok and events == ["HANDLING"] and len(trace) == 1
+    trace += re.findall(r"^(?:PROFILE|RUN|CONTROL|BOOST|TURN|DRIFT) .+$", log, re.M)
+    (out / f"{case}.replay").write_text("\n".join(trace) + "\n")
+if case == "pacific":
+    ok = ok and events == ["PACIFIC_FINISH"]
+if case == "race":
+    ok = ok and events == ["RACE_FINISH"]
+if case == "surface":
+    ok = ok and events == ["SURFACE_OK"]
+if case == "rivals":
+    ok = ok and events == ["RIVALS_OK"]
+if case == "series":
+    ok = ok and events == ["SERIES_OK"]
+if case == "traffic":
+    ok = ok and events == ["TRAFFIC_OK"]
+if case == "field":
+    ok = ok and events == ["FIELD_OK"]
+if case == "body":
+    ok = ok and events == ["BODY_OK"]
+if case in ("crash", "crash30"):
+    ok = ok and events == ["CRASH_OK"]
+if case == "select":
+    ok = ok and events == ["SELECT_OK"]
+if case == "audio":
+    ok = ok and events == ["AUDIO_OK"]
+if case == "highway":
+    ok = ok and events == ["LONG_OK"]
+if case == "catalog":
+    ok = ok and events == ["CATALOG_OK"]
+status = "PASS" if ok else "FAIL"
+duration = time.monotonic() - start
+report = dict(case=case, commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              engine="4.5.1", host=platform.platform(), events=events, seconds=duration, exit=code, status=status)
+(out / f"{case}.json").write_text(json.dumps(report, indent=2))
+suite = ET.Element("testsuite", name=case, tests="1", failures=str(int(not ok)))
+test = ET.SubElement(suite, "testcase", name=case, time=str(duration))
+if not ok:
+    ET.SubElement(test, "failure", message=f"Check {case}.log (exit {code})")
+ET.ElementTree(suite).write(out / f"{case}.xml")
+print(case, status)
+if "GITHUB_STEP_SUMMARY" in os.environ:
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+        print(f"- {case} {status} ({duration:.2f}s)", file=summary)
+sys.exit(0 if ok else 1)

@@ -2,7 +2,7 @@
 
 ## Decision
 
-Use Godot's Compatibility renderer for development and native packages. Start with simple lighting and measure the short course on the target hardware before adding costly effects.
+Use Godot's Compatibility renderer for development and native packages. Offer three presets for anti-aliasing. Above 1080p, AUTO may draw the 3D view with fewer pixels when the graphics card is at its limit. The player can switch it off. Measure on the target device with `task run LOG=true` before adding costly effects.
 
 ## Why
 

@@ -25,7 +25,7 @@ func _capture() -> void:
 	var car := Node3D.new()
 	view.add_child(car)
 	for vehicle in VehicleCatalog.new().all():
-		SportsCar.dress(car, vehicle)
+		preload("res://vehicles/models/preview_car.gd").racer(car, vehicle)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var image := view.get_texture().get_image()
