@@ -6,7 +6,8 @@ Use edited CC0 and CC BY recordings for the car and for impacts. Use original mu
 race signals. `RaceAudio` reads the race and plays the sounds. It never changes how a car drives.
 
 - `VehicleSound` holds a car's engine loops, exhaust and shifts as data. `Gearbox` works
-  out an audible gear and engine speed from the road speed.
+  out an audible gear and engine speed from the road speed. Each car has its own voice.
+  Rivals are heard from where they drive, with one loop each.
 - `ImpactSounds` picks a sound from what was hit, from which side and how hard.
   The car's mass and the closing speed set the level and pitch.
 - Wind becomes more prominent at high speed.

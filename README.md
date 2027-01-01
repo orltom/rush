@@ -18,7 +18,7 @@ scripts/bootstrap task
 .tools/task check
 ```
 
-Run `.tools/task run` and press Enter to start a short race against five rivals. Watch for slower civilian traffic. After finishing, press Enter to race again. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro, use Space for the handbrake, and press R to restart.
+Run `.tools/task run` and pick a car with A and D or the left and right arrow keys. Press Enter to start a short race against five rivals. Watch for slower civilian traffic. After finishing, pick another car if you like and press Enter to race again. Use WASD or the arrow keys to steer, accelerate and brake. Hold Shift for nitro, use Space for the handbrake, and press R to restart.
 
 Press 1 and 2 to turn the music down and up, 3 and 4 for the effects, and N to mute the game. The bottom of the screen shows the current values.
 

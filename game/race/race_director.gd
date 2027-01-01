@@ -19,13 +19,18 @@ var traffic: TrafficFlow
 var entrants: Array[RaceEntrant] = []
 
 
-func _init(course: TrackQuery, profile: VehicleDefinition, seed_value: int = 123) -> void:
+## `offer` lists the cars of the rivals. They take turns through it, so the seed decides only
+## how each of them drives.
+func _init(
+	course: TrackQuery, own: VehicleDefinition, offer: Array[VehicleDefinition], seed_value := 123
+) -> void:
 	road = course
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var styles := DriverStyle.styles()
 	var inner := road.lanes.size() >> 1
 	for slot in range(RIVAL_COUNT + 1):
+		var profile := own if slot == RIVAL_COUNT else offer[slot % offer.size()]
 		var entrant := RaceEntrant.new(VehicleController.new(profile, road))
 		var lane := inner - 1 + slot % 2
 		entrant.vehicle.distance_m = REAR_GRID_M + (RIVAL_COUNT - slot) * GRID_SPACING_M
@@ -35,7 +40,7 @@ func _init(course: TrackQuery, profile: VehicleDefinition, seed_value: int = 123
 			entrant.driver = AiDriver.new(rng.randi(), style, lane, road)
 		entrants.append(entrant)
 	player = entrants.back()
-	traffic = TrafficFlow.new(road, profile, seed_value)
+	traffic = TrafficFlow.new(road, seed_value)
 
 
 func advance(delta: float, command: DrivingCommand) -> void:
