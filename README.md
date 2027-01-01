@@ -8,7 +8,11 @@ Pacific Rush is a personal hobby project and a 3D arcade racer built with Godot.
 
 ![Pacific Rush gameplay on Pacific Highway](docs/media/pacific-highway.jpg)
 
-[Watch the game evolve in 28 seconds](docs/media/pacific-rush-evolution.mp4), from the test road and first playable race to three full-length tracks.
+## Game evolution
+
+![The game evolves from a test road and the first playable race to three full-length tracks](docs/media/pacific-rush-evolution.gif)
+
+[Open the 28-second MP4](docs/media/pacific-rush-evolution.mp4) for a version with playback controls.
 
 ## The experiment
 
@@ -29,7 +33,23 @@ The game runs offline and keeps settings and the ten best times for each track o
 
 ## Repository
 
-`game/` contains the Godot project and tests, `tools/blender/` the asset generators, and `scripts/` the setup and check tools. See the [requirements](docs/REQUIREMENTS.md), [development plan](docs/DEVELOPMENT_PLAN.md) and [storybook](docs/STORYBOOK.md).
+```text
+.
+├── .github/workflows/  # GitHub Actions
+├── docs/               # Requirements, ADRs and design principles
+├── game/               # Godot project
+│   ├── race/           # Race flow, rivals and traffic
+│   ├── tracks/         # Routes and scenery
+│   ├── ui/             # Menus
+│   ├── vehicles/       # Car models and driving physics
+│   └── tests/          # Automated game checks
+├── licenses/           # License texts
+├── scripts/            # Setup and checks
+├── tools/blender/      # Asset generators
+└── Taskfile.yml        # Development commands
+```
+
+See the [requirements](docs/REQUIREMENTS.md), [development plan](docs/DEVELOPMENT_PLAN.md) and [storybook](docs/STORYBOOK.md).
 
 ## Contributing
 
