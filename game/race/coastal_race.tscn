@@ -1,0 +1,231 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://race/coastal_drive.tscn" id="1"]
+[ext_resource type="Script" path="res://race/coastal_race.gd" id="2"]
+[ext_resource type="Shader" path="res://race/nitro_gauge.gdshader" id="3"]
+[ext_resource type="Shader" path="res://race/go_wave.gdshader" id="4"]
+[ext_resource type="Shader" path="res://race/go_sign.gdshader" id="5"]
+[ext_resource type="Script" path="res://race/course_map.gd" id="course_map"]
+[ext_resource type="Script" path="res://race/pause_menu.gd" id="pause_menu"]
+
+[sub_resource type="ShaderMaterial" id="wave"]
+shader = ExtResource("4")
+
+
+[sub_resource type="ShaderMaterial" id="go"]
+shader = ExtResource("5")
+
+[sub_resource type="ShaderMaterial" id="flame"]
+shader = ExtResource("3")
+
+[node name="CoastalRace" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Help" parent="HUD" index="2"]
+text = "1–3  Car     WASD / Arrows  Drive     Shift  Nitro     Space  Handbrake     Esc  Pause     V  Camera     F1  Details"
+
+[node name="Wave" type="ColorRect" parent="HUD" index="1"]
+visible = false
+material = SubResource("wave")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="HUD" index="2"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.035, 0)
+
+[node name="Go" type="ColorRect" parent="HUD"]
+visible = false
+material = SubResource("go")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -750.0
+offset_top = 130.0
+offset_right = 750.0
+offset_bottom = 650.0
+mouse_filter = 2
+
+[node name="Result" type="VBoxContainer" parent="HUD"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 90.0
+grow_horizontal = 2
+theme_override_constants/separation = -6
+
+[node name="Place" type="Label" parent="HUD/Result"]
+theme_override_font_sizes/font_size = 110
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="HUD/Result"]
+theme_override_font_sizes/font_size = 180
+horizontal_alignment = 1
+
+[node name="Gap" type="Label" parent="HUD/Result"]
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+
+[node name="Keys" type="Label" parent="HUD/Result"]
+custom_minimum_size = Vector2(0, 110)
+vertical_alignment = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="PlacePlate" type="Panel" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = 178.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="ClockPlate" type="Panel" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 30.0
+offset_right = 150.0
+offset_bottom = 146.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="GaugePlate" type="Panel" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -236.0
+offset_right = -30.0
+offset_bottom = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Place" type="HBoxContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -520.0
+offset_top = 12.0
+offset_right = -48.0
+grow_horizontal = 0
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="Rank" type="Label" parent="HUD/Place"]
+theme_override_font_sizes/font_size = 164
+
+[node name="Suffix" type="Label" parent="HUD/Place"]
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 44
+
+[node name="Field" type="Label" parent="HUD/Place"]
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 44
+
+[node name="Gauge" type="VBoxContainer" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -300.0
+offset_right = -48.0
+offset_bottom = -84.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+theme_override_constants/separation = 2
+
+[node name="Pace" type="HBoxContainer" parent="HUD/Gauge"]
+alignment = 2
+theme_override_constants/separation = 14
+
+[node name="Speed" type="Label" parent="HUD/Gauge/Pace"]
+theme_override_font_sizes/font_size = 124
+
+[node name="Unit" type="Label" parent="HUD/Gauge/Pace"]
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 34
+text = "KM/H"
+
+[node name="Boost" type="HBoxContainer" parent="HUD/Gauge"]
+alignment = 2
+theme_override_constants/separation = 16
+
+[node name="Caption" type="Label" parent="HUD/Gauge/Boost"]
+theme_override_font_sizes/font_size = 26
+text = "NITRO"
+
+[node name="Nitro" type="ProgressBar" parent="HUD/Gauge/Boost"]
+custom_minimum_size = Vector2(340, 14)
+size_flags_vertical = 4
+max_value = 4.0
+step = 0.01
+show_percentage = false
+
+[node name="Flame" type="ColorRect" parent="HUD/Gauge/Boost/Nitro"]
+material = SubResource("flame")
+offset_left = -12.0
+offset_top = -82.0
+offset_right = 412.0
+offset_bottom = 36.0
+mouse_filter = 2
+
+[node name="Clock" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+grow_horizontal = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 66
+
+[node name="Map" type="Control" parent="HUD"]
+clip_contents = true
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -404.0
+offset_right = 336.0
+offset_bottom = -74.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("course_map")
+
+[node name="Count" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 90.0
+grow_horizontal = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 460
+
+[node name="Banner" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 170.0
+grow_horizontal = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 44
+
+[node name="Pause" type="VBoxContainer" parent="HUD"]
+visible = false
+anchor_right = 1.0
+offset_top = 270.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+script = ExtResource("pause_menu")

@@ -7,7 +7,7 @@ each entrant the same vehicle controller. The screen reads the race state to
 show the countdown and result, and starts a fresh race when the player retries.
 
 Rivals take turns through the cars on offer, starting with the one after the
-player's. Every car keeps its own limits, whoever drives it. Use a seed to choose rival driving styles and civilian traffic. Rivals and
+player's. Every car keeps its own limits, whoever drives it. Use a seed to choose rival driving styles and civilian traffic. A rival that falls far behind takes more risks within the limits of its car. Rivals and
 civilians use the same driving commands and contact rules as the player. Only
 race entrants occupy grid slots and receive a rank.
 

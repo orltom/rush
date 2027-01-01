@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://race/driving.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://tracks/pacific_coast/coast_world.tscn" id="2"]
+
+[node name="CoastalDrive" instance=ExtResource("1")]
+
+[node name="Course" parent="." instance=ExtResource("2")]
