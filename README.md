@@ -16,7 +16,7 @@ Pick one of three sports cars and race five rivals through Pacific Highway, Alpi
 
 ## The experiment
 
-I had no game development experience. I used Claude Code on the web and Codex Cloud with different AI models, and managed the work through their mobile apps.
+Game development was new territory for me. I used Claude Code on the web and Codex Cloud with different AI models, and managed the work through their mobile apps.
 
 Before coding, I prepared [ADRs](docs/adr/) (short records of technical decisions), [design principles](docs/principles/) (rules for how the game should play, look and be built), an [architecture overview](docs/ARCHITECTURE.md), and [work packages](../../issues) with clear goals and checks. Would that preparation help the agents make good decisions on their own, or get in their way?
 
